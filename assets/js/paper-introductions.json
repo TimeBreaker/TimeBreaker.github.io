@@ -1,0 +1,352 @@
+{
+  "0": {
+    "zh": {
+      "title": "面向多智能体协作的双层共识对齐",
+      "problem": "集中训练中的全局协作信息在分散执行时不可用，单一共识范围难以兼顾团队一致性与局部交互。",
+      "method": "DLCA 分别对齐团队级和邻域级后验，并通过尺度专属重建使协作表征能够从局部信息中恢复。",
+      "abstract": "集中训练使协作智能体能够接触到分散执行时不可获得的信息，由此产生表征恢复问题：与任务相关的协作信息必须仍可由每个智能体的局部信息独立推断。现有潜在共识方法通常采用单一、统一的共享范围，但团队级一致性和交互局部兼容性对协作表征提出了不同要求。我们将这一局限概括为共识范围失配，并引入多尺度协作充分性，要求每个协作范围内的表征在保留任务相关信息的同时保持局部可恢复性。基于这一原则，我们提出双层共识对齐（DLCA）。DLCA 将与特权全局锚点对齐的团队级后验，与仅在交互定义的邻居间对齐的邻域级后验相结合。尺度专属重建抑制无信息的一致，而两个后验在执行时均由局部信息推断。在离散 SMAC、SMAC-HARD 及连续 MAPDN 基准上的实验表明，DLCA 持续优于强演员—评论家和值函数方法基线。"
+    },
+    "en": {
+      "title": "Dual-Level Consensus Alignment for Multi-Agent Cooperation",
+      "problem": "Decentralized agents must recover cooperative information while accommodating both team-wide and local sharing scopes.",
+      "method": "DLCA aligns team-level and neighborhood-level posteriors and uses scale-specific reconstruction to preserve locally recoverable cooperative representations.",
+      "abstract": "Centralized training exposes cooperative agents to information that is unavailable during decentralized execution, creating a problem of representation recovery: task-relevant cooperative information must remain independently inferable from each agent’s local information. Existing latent-consensus approaches commonly impose a single uniform sharing scope, although team-wide consistency and interaction-local compatibility place different requirements on a cooperative representation. We characterize this limitation as consensus-scope mismatch and introduce multi-scale cooperative sufficiency, which requires the representation at each cooperation scope to preserve task-relevant information while remaining locally recoverable. Based on this principle, we propose Dual-Level Consensus Alignment (DLCA). DLCA combines a team-level posterior aligned with a privileged global anchor and a neighborhoodlevel posterior aligned only across interaction-defined neighbors. Scale-specific reconstruction discourages uninformative agreement, while both posteriors are inferred locally during execution. Experiments on the discrete SMAC and SMAC-HARD benchmarks and on the continuous MAPDN benchmark show that DLCA consistently outperforms strong actor-critic and value-based baselines."
+    }
+  },
+  "1": {
+    "zh": {
+      "title": "基于对比潜在条件化的原型驱动多智能体强化学习主动电压控制",
+      "problem": "配电网的非平稳工况难以被缺乏明确语义的隐状态或手工离散原型充分刻画。",
+      "method": "PD-MARL 学习概括近期工况的连续潜在任务原型，并在互信息框架下以原型条件化协作策略。",
+      "abstract": "低压配电网的主动电压控制要求协作式多智能体策略适应光伏发电、负荷波动和拓扑重构引起的高度非平稳运行条件。现有集中训练、分散执行的多智能体强化学习方法依赖纠缠的循环隐状态，缺少显式语义抽象；具有原型感知能力的变体又依赖手工定义的离散原型集合，限制了对多样化工况的适应能力。因此，我们提出原型驱动多智能体强化学习（PD-MARL），为每个协作智能体配备概括近期运行上下文的连续潜在任务原型，并以此对策略进行条件化；同时通过统一的互信息框架为联合训练目标提供依据。在包含 33、141 和 322 节点网络的 MAPDN 主动电压控制基准上，PD-MARL 在所有被评估方法中取得最佳整体表现。"
+    },
+    "en": {
+      "title": "Prototype-Driven Multi-Agent Reinforcement Learning for Active Voltage Control via Contrastive Latent Conditioning",
+      "problem": "Nonstationary operating regimes in distribution networks are poorly captured by entangled hidden states or manually defined prototypes.",
+      "method": "PD-MARL learns continuous latent task prototypes and conditions cooperative policies on them under a mutual-information framework.",
+      "abstract": "Active voltage control (AVC) in low-voltage distribution networks requires cooperative multi-agent policies that adapt to highly nonstationary operating conditions driven by photovoltaic generation, load fluctuation, and topology reconfiguration. Existing centralizedtraining-decentralized-execution multi-agent reinforcement learning (MARL) methods rely on entangled recurrent hidden states that lack explicit semantic abstraction, while prototype-aware variants depend on manually defined discrete prototype sets that limit adaptability across diverse operating regimes. We therefore propose Prototype-Driven Multi-Agent Reinforcement Learning (PD- MARL), which equips each cooperative agent with a continuous latent task prototype that summarizes its recent operating context and conditions its policy accordingly, and we ground the design in a unified mutual-information framework that justifies the joint training objective. On the MAPDN active voltage control benchmark across 33-, 141-, and 322-bus networks, PD-MARL achieves the best overall performance among all evaluated methods."
+    }
+  },
+  "2": {
+    "zh": {
+      "title": "面向高效大模型推理的冗余感知自一致性",
+      "problem": "自一致性投票将高度重复的推理路径当作独立证据，降低了推理效率和决策可靠性。",
+      "method": "RAC 按推理路径的有效支持度而非原始票数聚合答案。",
+      "abstract": "大语言模型越来越多地用于多步推理任务，而单条采样推理链往往不可靠，因此需要将多条采样路径聚合成可信决策。主流的自一致性及其采样投票变体适用于此类任务，但原始计数投票将各条采样路径视为独立证据，即使它们的推理高度重复。在这一范式下，自适应预算方法通过决定何时停止来控制成本，但其停止信号通常仍基于忽视冗余的计数。因此，我们提出冗余感知一致性（RAC），依据推理路径的有效支持度而非原始数量进行聚合，以增强自一致性。我们证明有效支持度有界，并表明当同一答案内的路径彼此不相似时，RAC 退化为自一致性。在主要骨干模型的四个基准和第二个骨干模型的三个基准子集上，RAC 的实测准确率高于被评估的自一致性与自适应预算基线；在主要骨干模型上，其采样量也显著更少。"
+    },
+    "en": {
+      "title": "Redundancy-Aware Self-Consistency for Efficient LLM Reasoning",
+      "problem": "Self-consistency voting counts redundant reasoning paths as independent evidence.",
+      "method": "RAC aggregates answers using effective support rather than raw path counts.",
+      "abstract": "Large language models increasingly solve multi-step reasoning tasks, where a single sampled chain of reasoning is frequently unreliable. Reaching a correct answer therefore requires aggregating many sampled reasoning paths into one trustworthy decision. The dominant family, self-consistency and its sampling-and-voting variants, suits such reasoning tasks, but its raw-count vote treats sampled paths as separate units of evidence, even when their reasoning is highly redundant. Within this regime, adaptive-budget methods curb the cost by deciding when to stop, yet their stopping signals are commonly based on the same redundancy-blind counts. We therefore propose Redundancy-Aware Consistency (RAC), which strengthens self-consistency by aggregating reasoning paths according to their effective support rather than their raw count. We establish the boundedness of this effective support and show that RAC recovers self-consistency when within-answer paths are mutually dissimilar. Experiments on four benchmarks with the primary backbone and a three-benchmark subset with a second backbone show that RAC achieves higher observed accuracy than the evaluated self-consistency and adaptive-budget baselines. On the primary backbone, it also uses substantially fewer samples."
+    }
+  },
+  "3": {
+    "zh": {
+      "title": "AdaCon：学习自适应信任域以实现一致的大模型智能体推理",
+      "problem": "长程交互中智能体容易偏离目标，而候选方案的相似度不足以判断是否应执行探索。",
+      "method": "AdaCon 以相似度识别分歧候选，并利用环境奖励在线训练上下文条件评论家决定是否采纳。",
+      "abstract": "大语言模型智能体越来越多地执行长程任务，但随着交互延长，它们会发生漂移、自相矛盾或放弃有效策略。每一步都可能产生探索性和保守性候选，但二者的分歧本身无法揭示应该执行哪一个。我们利用已执行探索提议的环境反馈，将这一选择建模为上下文条件在线预测。因此，我们提出自适应一致性（AdaCon）：仅用相似度识别分歧提议，再由评论家根据上下文学习是否执行，并以环境自身的奖励进行在线训练，无需人工标签。我们给出仅依赖相似度规则的平方误差下界，以及凸线性评论家特例下的无遗憾保证。在 ScienceWorld 上，AdaCon 在所有任务时域的报告平均得分均高于强强化学习、推理和一致性监督基线，且长程任务增益最大。"
+    },
+    "en": {
+      "title": "AdaCon: Learning Adaptive Trust Regions for Consistent LLM Agent Reasoning",
+      "problem": "Long-horizon LLM agents drift, while candidate similarity alone cannot determine when exploration should be executed.",
+      "method": "AdaCon identifies divergent proposals using similarity and learns a context-conditioned critic online from environmental rewards.",
+      "abstract": "LLM-based agents increasingly operate over long horizons, yet they drift, contradict themselves, and abandon working strategies as interaction lengthens. At each step, an agent may produce exploratory and conservative candidates, but their disagreement alone does not reveal which one should be executed. We formulate this choice as context-conditioned online prediction using environmental feedback from executed exploratory proposals. We therefore propose Adaptive Consistency (AdaCon), which uses similarity only to identify divergent proposals and applies a critic that learns from context whether to execute them, trained online from the environment’s own reward without human labels. We establish a squared-error lower bound for similarity-only rules and a no-regret guarantee for a convex linear-critic special case. On ScienceWorld, AdaCon achieves higher reported mean scores than strong reinforcementlearning, reasoning, and consistency-supervised baselines across all task horizons, with the largest gains on long-horizon tasks."
+    }
+  },
+  "4": {
+    "zh": {
+      "title": "面向协作式多智能体强化学习的层次认知学习",
+      "problem": "协作智能体难以兼顾快速局部适应与长期一致协作。",
+      "method": "HCL 将短期感知对齐、长期意图建模和认知策略生成结合为分层决策框架。",
+      "abstract": "协作式多智能体强化学习旨在使智能体在复杂环境中形成协调行为。然而，现有方法往往难以在快速局部适应与一致的长期协作之间取得平衡，导致协调效果不佳。为此，我们提出受人类决策层次机制启发的层次认知学习（HCL）框架。该框架通过结合用于响应式协调的短期感知对齐、用于策略抽象的长期意图建模，以及统一两条通路以产生连贯联合行为的认知策略生成，刻画层次认知过程。这一设计使智能体能够在部分可观测条件下动态平衡即时反应与长程规划。我们在主动电压控制、SMAC 和 SMAC-Hard 基准上评估 HCL，覆盖连续与离散动作空间。实验表明，HCL 优于先进方法，促进了有效的多智能体协调。"
+    },
+    "en": {
+      "title": "Hierarchical Cognitive Learning for Cooperative Multi-agent Reinforcement Learning",
+      "problem": "Cooperative agents struggle to balance rapid local adaptation with consistent long-term coordination.",
+      "method": "HCL combines short-term perceptual alignment, long-term intent modeling, and cognitive policy generation.",
+      "abstract": "Cooperative multi-agent reinforcement learning (MARL) aims to enable agents to achieve coordinated behaviors in complex environments. However, existing methods often struggle to strike a balance between rapid local adaptation and consistent long-term cooperation, resulting in poor coordination. To address this challenge, we propose Hierarchical Cognitive Learning (HCL), a framework inspired by hierarchical mechanisms of human decision-making. This framework models hierarchical cognitive processes by integrating short-term perceptual alignment for responsive coordination, long-term intent modeling for strategic abstraction, and cognitive policy generation that uniﬁes both pathways to produce coherent joint behaviors. This design allows agents to dynamically balance immediate reactions and long-horizon planning under partial observability. We evaluate HCL on the Active Voltage Control (AVC) task, the StarCraft Multi-Agent Challenge (SMAC) benchmark, and the SMAC-Hard benchmark, covering both continuous and discrete action spaces. Experimental results demonstrate that HCL outperforms state-of-the-art methods, facilitating eﬀective multi-agent coordination."
+    }
+  },
+  "5": {
+    "zh": {
+      "title": "TC-RAG：图灵完备检索增强生成在医疗大模型系统中的案例研究",
+      "problem": "现有检索增强生成缺乏对系统状态、检索终止和错误知识累积的有效控制。",
+      "method": "TC-RAG 通过图灵完备的记忆栈和压栈、弹栈操作管理自适应检索、推理与规划。",
+      "abstract": "在增强领域专用大语言模型的过程中，检索增强生成（RAG）为缓解幻觉、知识过时和专业查询能力不足提供了有前景的方案。然而，现有 RAG 方法忽视了对自适应控制、检索终止和系统收敛至关重要的系统状态变量。本文通过严格证明提出图灵完备 RAG（TC-RAG），引入图灵完备系统管理状态变量，实现更高效、准确的知识检索。利用具备自适应检索、推理与规划能力的记忆栈系统，TC-RAG 既确保检索过程受控终止，又通过压栈和弹栈操作缓解错误知识的累积。在医疗领域案例研究中，真实医疗数据集上的大量实验表明，TC-RAG 相比现有方法的准确率提升超过 7.20%；数据和代码已公开。"
+    },
+    "en": {
+      "title": "TC-RAG: Turing-Complete RAG's Case study on Medical LLM Systems",
+      "problem": "Existing RAG systems lack sufficient control over retrieval state, halting, and accumulated errors.",
+      "method": "TC-RAG uses a Turing-complete memory stack with push and pop operations to manage adaptive retrieval, reasoning, and planning.",
+      "abstract": "In the pursuit of enhancing domain-specific Large Language Models (LLMs), Retrieval-Augmented Generation (RAG) emerges as a promising solution to mitigate issues such as hallucinations, outdated knowledge, and limited expertise in highly specialized queries. However, existing approaches to RAG fall short by neglecting system state variables, which are crucial for ensuring adaptive control, retrieval halting, and system convergence. In this paper, we introduce the Turing– Complete–RAG (TC–RAG) through rigorous proof, a novel framework that addresses these challenges by incorporating a Turing Complete System to manage state variables, thereby enabling more efficient and accurate knowledge retrieval. By leveraging a memory stack system with adaptive retrieval, reasoning, and planning capabilities, TC–RAG not only ensures the controlled halting of retrieval processes but also mitigates the accumulation of erroneous knowledge via Push and Pop actions. In the case study of the medical domain, our extensive experiments on real-world healthcare datasets demonstrate the superiority of TC–RAG over existing methods in accuracy by over 7.20%. Our dataset and code have been available at https://https://github.com/Artessay/SAMA. git."
+    }
+  },
+  "6": {
+    "zh": {
+      "title": "基于深度 Black-Litterman 模型的时序供应商分配",
+      "problem": "供应商分配中的时空变化、监督信号不足和不可靠数据限制了传统 Black-Litterman 模型的应用。",
+      "method": "DBLM 用时空图神经网络生成观点矩阵，并结合 Spearman 秩相关监督与掩码机制完成分配。",
+      "abstract": "时序供应商分配是复杂的 NP 难问题，旨在优化未来订单分配策略，以最大供给效率充分满足订单需求。源于金融组合管理的 Black-Litterman（BL）模型通过平衡预期收益与供给不足风险，为这一场景提供了新视角。但其应用受限于手工构建的观点矩阵、时空市场动态，以及供应商信息固有的监督信号缺失和数据不可靠性。为解决这些限制，我们提出深度 Black-Litterman 模型（DBLM），将 BL 模型从金融领域创新性地迁移到供应链场景。DBLM 利用时空图神经网络融合时空依赖，自动生成未来观点矩阵；进一步使用新型 Spearman 秩相关监督应对监督信号不足，专门刻画供应商风险与相互作用，并通过掩码机制抵消不可靠数据带来的偏差，提高模型精度与可靠性。两个数据集上的广泛实验表明，DBLM 改善了时序供应商分配表现；相关成果和方法可供社区使用及进一步发展。"
+    },
+    "en": {
+      "title": "Time Series Supplier Allocation via Deep Black-Litterman Model",
+      "problem": "Supplier allocation is constrained by changing spatiotemporal conditions, missing supervision, and unreliable data.",
+      "method": "DBLM generates Black-Litterman views with spatiotemporal graph networks and combines rank-correlation supervision with masking.",
+      "abstract": "Time Series Supplier Allocation (TSSA) poses a complex NP-hard challenge, aimed at refining future order dispatching strategies to satisfy order demands with maximum supply efficiency fully. Traditionally derived from financial portfolio management, the Black-Litterman (BL) model offers a new perspective for the TSSA scenario by balancing expected returns against insufficient supply risks. However, its application within TSSA is constrained by the reliance on manually constructed perspective matrices and spatiotemporal market dynamics, coupled with the absence of supervisory signals and data unreliability inherent to supplier information. To solve these limitations, we introduce the pioneering Deep Black- Litterman Model (DBLM), which innovatively adapts the BL model from financial roots to supply chain context. Leveraging the Spatio- Temporal Graph Neural Networks (STGNNS), DBLM automatically generates future perspective matrices for TSSA, by integrating spatio-temporal dependency. Moreover, a novel Spearman rank correlation distinctively supervises our approach to address the lack of supervisory signals, specifically designed to navigate through the complexities of supplier risks and interactions. This is further enhanced by a masking mechanism aimed at counteracting the biases from unreliable data, thereby improving the model’s precision and reliability. Extensive experimentation on two datasets unequivocally demonstrates DBLM’s enhanced performance in TSSA, setting new standards for the field. Our findings and methodology are made available for community access and further development 1."
+    }
+  },
+  "7": {
+    "zh": {
+      "title": "PDiT：交织感知与决策 Transformer 的深度强化学习网络",
+      "problem": "深度强化学习需要能够同时处理环境感知与历史决策信息的通用网络骨干。",
+      "method": "PDiT 将处理观测块的感知 Transformer 与基于回报、感知输出和动作历史的决策 Transformer 交织连接。",
+      "abstract": "更好的深度网络和更好的强化学习算法对深度强化学习都很重要，本工作研究前者。具体而言，我们提出感知与决策交织 Transformer（PDiT）网络，以自然的方式级联两个 Transformer：感知模块在观测块层面处理环境观测，决策模块则以期望回报历史、感知模块输出和动作历史为条件进行决策。这一网络设计广泛适用于多种深度强化学习设置，包括图像观测、本体感知观测或图像—语言混合观测环境下的在线与离线算法。大量实验表明，PDiT 在不同设置下不仅优于强基线，还能提取可解释的特征表征；代码已公开。"
+    },
+    "en": {
+      "title": "PDiT: Interleaving Perception and Decision-making Transformers for Deep Reinforcement Learning",
+      "problem": "Deep RL requires a general network backbone that integrates environmental perception with history-conditioned decisions.",
+      "method": "PDiT interleaves a patch-level perception Transformer with a decision Transformer conditioned on returns, perceptual outputs, and actions.",
+      "abstract": "Designing better deep networks and better reinforcement learning (RL) algorithms are both important for deep RL. This work studies the former. Specifically, the Perception and Decision-making Interleaving Transformer (PDiT) network is proposed, which cascades two Transformers in a very natural way: the perceiving one focuses on the environmental perception by processing the observation at the patch level, whereas the deciding one pays attention to the decisionmaking by conditioning on the history of the desired returns, the perceiver’s outputs, and the actions. Such a network design is generally applicable to a lot of deep RL settings, e.g., both the online and offline RL algorithms under environments with either image observations, proprioception observations, or hybrid image-language observations. Extensive experiments show that PDiT can not only achieve superior performance than strong baselines in different settings but also extract explainable feature representations. Our code is available at https://github.com/maohangyu/PDiT."
+    }
+  },
+  "8": {
+    "zh": {
+      "title": "基于时空 Tweedie 模型的零膨胀长尾出行需求预测与不确定性量化",
+      "problem": "高分辨率出行需求的零膨胀和长尾特征使传统高斯模型难以准确预测并量化不确定性。",
+      "method": "STTD 以时空图神经网络参数化 Tweedie 分布，同时输出需求预测与置信区间。",
+      "abstract": "理解起讫点出行需求对交通管理至关重要。然而，传统时空深度学习模型难以处理高分辨率起讫点矩阵的稀疏、长尾特征，也难以量化预测不确定性。大量零值和过度离散的需求模式挑战了确定性深度学习模型固有的高斯假设。为此，我们提出时空 Tweedie 图神经网络（STTD）。STTD 引入 Tweedie 分布作为传统零膨胀模型的替代，并利用时空嵌入参数化出行需求分布。真实数据集评估表明，STTD 能提供更准确的预测和更精确的置信区间，尤其适用于高分辨率场景；匿名代码已在线公开。"
+    },
+    "en": {
+      "title": "Uncertainty Quantification via Spatial-Temporal Tweedie Model for Zero-inflated and Long-tail Travel Demand Prediction",
+      "problem": "Zero-inflated, long-tailed travel demand challenges Gaussian prediction models and uncertainty estimation.",
+      "method": "STTD parameterizes a Tweedie distribution using spatiotemporal graph representations to predict demand and confidence intervals.",
+      "abstract": "Understanding Origin-Destination (O-D) travel demand is crucial for transportation management. However, traditional spatialtemporal deep learning models grapple with addressing the sparse and long-tail characteristics in high-resolution O-D matrices and quantifying prediction uncertainty. This dilemma arises from the numerous zeros and over-dispersed demand patterns within these matrices, which challenge the Gaussian assumption inherent to deterministic deep learning models. To address these challenges, we propose a novel approach: the Spatial-Temporal Tweedie Graph Neural Network (STTD). The STTD introduces the Tweedie distribution as a compelling alternative to the traditional ’zero-inflated’ model and leverages spatial and temporal embeddings to parameterize travel demand distributions. Our evaluations using realworld datasets highlight STTD’s superiority in providing accurate predictions and precise confidence intervals, particularly in highresolution scenarios. Anonymous GitHub code is available online1."
+    }
+  },
+  "9": {
+    "zh": {
+      "title": "面向协作式多智能体强化学习的共识学习",
+      "problem": "智能体在分散执行时缺少共享指导信号，难以仅凭局部观测保持协作。",
+      "method": "COLA 通过视角不变性与对比学习，使各智能体无需通信即可推断一致的离散共识。",
+      "abstract": "几乎所有无通信多智能体强化学习算法都遵循集中训练、分散执行原则。集中训练时，智能体可以接受全局状态等相同信号的指导；但执行时缺少共享信号，只能根据局部观测选择动作。受视角不变性和对比学习启发，我们提出面向协作式多智能体强化学习的共识学习。尽管基于不同局部观测，各智能体仍能在无需通信的情况下推断离散空间中的相同共识。我们将推断出的一位有效编码共识作为显式输入，以分散方式送入各智能体网络，促进协作。只需少量模型修改，该框架即可扩展到多种多智能体强化学习算法；在若干完全协作任务上的变体实验取得了有说服力的结果。"
+    },
+    "en": {
+      "title": "Consensus Learning for Cooperative Multi-Agent Reinforcement Learning",
+      "problem": "Decentralized agents lack a shared guidance signal when acting on local observations.",
+      "method": "COLA uses viewpoint invariance and contrastive learning to infer a shared discrete consensus without communication.",
+      "abstract": "Almost all multi-agent reinforcement learning algorithms without communication follow the principle of centralized training with decentralized execution. During the centralized training, agents can be guided by the same signals, such as the global state. However, agents lack the shared signal and choose actions given local observations during execution. Inspired by viewpoint invariance and contrastive learning, we propose consensus learning for cooperative multi-agent reinforcement learning in this study. Although based on local observations, different agents can infer the same consensus in discrete spaces without communication. We feed the inferred one-hot consensus to the network of agents as an explicit input in a decentralized way, thereby fostering their cooperative spirit. With minor model modiﬁcations, our suggested framework can be extended to a variety of multi-agent reinforcement learning algorithms. Moreover, we carry out these variants on some fully cooperative tasks and get convincing results."
+    }
+  },
+  "10": {
+    "zh": {
+      "title": "在部分可观测条件下显式学习多智能体强化学习策略",
+      "problem": "集中训练中隐式引入全局信息仍难以充分缓解部分可观测性并提高样本效率。",
+      "method": "ELP 推导理想个体策略形式，并通过教师—学生结构和知识蒸馏显式学习局部策略。",
+      "abstract": "我们探索部分可观测约束下多智能体强化学习的显式解决方案。在集中训练、分散执行框架下，现有方法通过集中训练时引入全局信息隐式缓解部分可观测性，但在许多问题上效果和样本效率仍不足。本文关注部分可观测性对智能体策略的影响，形式化推导了在该条件下最大化多智能体强化学习目标的理想策略形式。在此基础上，我们提出显式策略学习（ELP），采用新型教师—学生结构，利用知识蒸馏为各智能体显式学习部分可观测条件下的个体策略。相比以往方法，ELP 的训练更通用、可解释，并可方便地扩展到现有方法以提升性能。星际争霸 II 微操基准实验表明，ELP 显著优于先进基线，验证了其缓解部分可观测性和提高样本效率的优势。"
+    },
+    "en": {
+      "title": "Explicitly Learning Policy Under Partial Observability in Multiagent Reinforcement Learning",
+      "problem": "Implicit use of global information during training does not adequately resolve partial observability.",
+      "method": "ELP derives an ideal local policy and learns it explicitly through a teacher-student structure and knowledge distillation.",
+      "abstract": "We explore explicit solutions for multiagent reinforcement learning (MARL) under the constraint of partial observability. With a general framework of centralized training with decentralized execution (CTDE), existing methods implicitly alleviate partial observability by introducing global information during centralized training. However, such implicit solution cannot well address partial observability and shows low sample efﬁciency in many MARL problems. In this paper, we focus on the inﬂuence of partial observability on the policy of agents, and formally derive an ideal form of policy that maximizes MARL objective under partial observability. Furthermore, we develop a new method named Explicitly Learning Policy (ELP), which adopts a novel teacher-student structure and utilizes knowledge distillation to explicitly learn individual policy under partial observability for each agent. Compared to prior methods, ELP presents a more general and interpretable training process, and the procedure of ELP can be easily extended to existing methods for performance boost. Our empirical experiments on StarCraft II micromanagement benchmark show that ELP signiﬁcantly outperforms prevailing state-of-the-art baselines, which demonstrates the advantage of ELP in addressing partial observability and improving sample efﬁciency."
+    }
+  },
+  "11": {
+    "zh": {
+      "title": "面向稀疏奖励协作式多智能体强化学习的欠探索子空间挖掘",
+      "problem": "稀疏反馈下均匀探索庞大联合状态空间会浪费大量交互样本。",
+      "method": "USM 自动聚合欠探索的底层维度形成子空间，并以内在奖励引导选择性探索。",
+      "abstract": "稀疏奖励多智能体强化学习中的协作学习具有挑战性，因为智能体需要在稀疏反馈下探索庞大的联合状态空间。但协作目标通常仅与部分属性有关，无需平等对待整个状态空间。因此，我们提出欠探索子空间挖掘（USM），通过一种新型内在奖励鼓励智能体选择性探索部分属性，避免在完整空间浪费时间，从而加速学习。考虑到不同游戏的目标相关属性不同且难以预定义，我们转而关注欠探索子空间：无需人工设计或可学习参数，自动聚合欠探索的底层维度。我们分别在离散和连续状态空间的协作游戏中评估该方法。结果表明，USM 持续优于先进方法，并成为在所评估的更大状态空间或更复杂协作动态的稀疏奖励游戏中唯一成功的方法。"
+    },
+    "en": {
+      "title": "Underexplored Subspace Mining for Sparse-Reward Cooperative Multi-Agent Reinforcement Learning",
+      "problem": "Uniform exploration of large joint-state spaces wastes interactions under sparse rewards.",
+      "method": "USM aggregates underexplored dimensions into subspaces and provides intrinsic rewards for selective exploration.",
+      "abstract": "Learning cooperation in sparse-reward multi-agent reinforcement learning is challenging, since agents need to explore in the large joint-state space with sparse feedback. However, in cooperative games, the cooperative target is often related to partial attributes, hence there is no need to treat the whole state space equally. Therefore, we propose Underexplored Subspace Mining (USM), a novel type of intrinsic reward that encourages agents to selectively explore partial attributes instead of wasting time on the whole state space to accelerate learning. Specially, considering that the target-related attributes are varying in different games and hard to predefine, we choose to focus on the underexplored subspace as an alternative, which is an automatic aggregation of the underexplored bottom-level dimensions without any human design or learning parameters. We evaluate our method in cooperative games with discrete and continuous state space separately. Results demonstrate that USM consistently outperforms existing state-of-the-art methods, and becomes the only method that has succeeded in sparse-reward games evaluated with larger state space or more complicated cooperation dynamics."
+    }
+  },
+  "12": {
+    "zh": {
+      "title": "RACA：面向临时协作的关系感知多智能体深度强化学习信用分配",
+      "problem": "现有价值分解难以适应测试时队友组合及数量的变化。",
+      "method": "RACA 结合图关系编码器与注意力观测抽象，以固定参数量适应不同队友数量并进行信用分配。",
+      "abstract": "近年来，多智能体强化学习面临信用分配等挑战。价值函数分解是在集中训练、分散执行范式下处理信用分配的有前景方案，但现有方法难以处理临时协作，即在测试时适应新的队友配置。具体而言，这些方法未显式利用智能体间关系，也无法适应不同大小的输入。为此，我们提出关系感知信用分配（RACA），实现临时协作场景中的零样本泛化。RACA 使用基于图的关系编码器刻画智能体间拓扑结构，并采用基于注意力的观测抽象机制，以固定参数量泛化到任意数量队友。实验表明，该方法在星际争霸 II 微操基准及临时协作场景中优于基线。"
+    },
+    "en": {
+      "title": "RACA: Relation-Aware Credit Assignment for Ad-Hoc Cooperation in Multi-Agent Deep Reinforcement Learning",
+      "problem": "Existing value factorization methods struggle with changes in teammate composition and population size.",
+      "method": "RACA combines graph-based relation encoding with attention-based observation abstraction to generalize across teammate configurations.",
+      "abstract": "In recent years, reinforcement learning has faced several challenges in the multi-agent domain, such as the credit assignment issue. Value function factorization emerges as a promising way to handle the credit assignment issue under the centralized training with decentralized execution (CTDE) paradigm. However, existing value function factorization methods cannot deal with ad-hoc cooperation, that is, adapting to new conﬁgurations of teammates at test time. Speciﬁcally, these methods do not explicitly utilize the relationship between agents and cannot adapt to different sizes of inputs. To address these limitations, we propose a novel method, called Relation-Aware Credit Assignment (RACA), which achieves zero-shot generalization in ad-hoc cooperation scenarios. RACA takes advantage of a graph-based relation encoder to encode the topological structure between agents. Furthermore, RACA utilizes an attention-based observation abstraction mechanism that can generalize to an arbitrary number of teammates with a ﬁxed number of parameters. Experiments demonstrate that our method outperforms baseline methods on the StarCraftII micromanagement benchmark and ad-hoc cooperation scenarios."
+    }
+  },
+  "13": {
+    "zh": {
+      "title": "面向协作式多智能体强化学习的多智能体不确定性共享",
+      "problem": "价值分解方法忽略部分可观测性与庞大动作空间产生的不确定性，易得到次优策略。",
+      "method": "MAUS 利用贝叶斯神经网络、汤普森采样与智能体间不确定性共享稳定训练并协调行为。",
+      "abstract": "协作式多智能体强化学习有望完成机器人集群协调和自动驾驶等复杂现实任务。考虑执行时的部分可观测性和通信限制，以及训练的计算复杂性，集中训练、分散执行成为流行范式。在该范式下，VDN、QMIX 等价值分解方法用多个局部个体 Q 函数近似全局联合 Q 函数，在复杂环境中具有竞争力。但现有工作常忽略部分可观测性和巨大动作空间带来的多智能体不确定性，只能获得次优策略。为此，我们基于价值分解提出多智能体不确定性共享（MAUS）：利用贝叶斯神经网络显式捕获所有智能体的不确定性，结合汤普森采样选择动作以学习策略，并施加智能体间不确定性共享机制来稳定训练、协调协作行为。SMAC 环境中的大量实验表明，该方法显著优于以往基线并验证了其有效性。"
+    },
+    "en": {
+      "title": "Multi-Agent Uncertainty Sharing for Cooperative Multi-Agent Reinforcement Learning",
+      "problem": "Value decomposition often overlooks uncertainty caused by partial observability and large action spaces.",
+      "method": "MAUS combines Bayesian neural networks, Thompson sampling, and uncertainty sharing to stabilize learning and coordinate agents.",
+      "abstract": "Cooperative multi-agent reinforcement learning has been considered promising to complete many complex cooperative tasks in the real world such as coordination of robot swarms and self-driving. To promote multi-agent cooperation, Centralized Training with Decentralized Execution emerges as a popular learning paradigm due to partial observability and communication constraints during execution and computational complexity in training. Value decomposition has been known to produce competitive performance to other methods in complex environment within this paradigm such as VDN and QMIX, which approximates the global joint Q-value function with multiple local individual Q-value functions. However, existing works often neglect the uncertainty of multiple agents resulting from the partial observability and very large action space in the multi-agent setting and can only obtain the sub-optimal policy. To alleviate the limitations above, building upon the value decomposition, we propose a novel method called multiagent uncertainty sharing (MAUS). This method utilizes the Bayesian neural network to explicitly capture the uncertainty of all agents and combines with Thompson sampling to select actions for policy learning. Besides, we impose the uncertaintysharing mechanism among agents to stabilize training as well as coordinate the behaviors of all the agents for multi-agent cooperation. Extensive experiments on the StarCraft Multi-Agent Challenge (SMAC) environment demonstrate that our approach achieves significant performance to exceed the prior baselines and verify the effectiveness of our method."
+    }
+  },
+  "14": {
+    "zh": {
+      "title": "FGA-NAS：基于贪心 ADMM 的快速资源约束神经架构搜索",
+      "problem": "可微架构搜索训练繁重，且多重资源约束通常依赖人工启发式正则项。",
+      "method": "FGA-NAS 通过压缩搜索空间并利用 ADMM 分解约束问题，实现高效架构搜索。",
+      "abstract": "可微架构搜索在自动设计高准确率、低浮点运算量网络方面取得了有前景的结果，但训练过程繁重，搜索阶段施加约束又往往依赖需要大量人工设计的启发式正则项。为解决这些问题，我们提出高效的资源约束架构搜索方法 FGA-NAS。首先，将多个并行候选合并为单个候选，构建压缩搜索空间，降低计算成本并提高搜索灵活性。其次，利用 ADMM 算法，将多重组合约束下的架构搜索分解为若干简单子问题，无需引入启发式规则，通过交替求解完成基于梯度的优化。ImageNet 实验表明，该方法仅用 0.2 GPU 天即可发现高效、准确且达到先进水平的网络架构。"
+    },
+    "en": {
+      "title": "FGA-NAS: Fast Resource-Constrained Architecture Search by Greedy-ADMM Algorithm",
+      "problem": "Differentiable architecture search is costly and often relies on handcrafted rules to enforce resource constraints.",
+      "method": "FGA-NAS condenses the search space and decomposes constrained search into simpler subproblems using ADMM.",
+      "abstract": "Differentiable architecture search has demonstrated promising results in automatically designing neural network architectures with desired properties, such as high accuracy and low FLOPs. However, it suffers from a cumbersome training process, and the injection of constraints in the search phase often relies on some hand-crafted heuristic regularizers, the design of which typically requires tremendous human effort. In this paper, to address these critical challenges, we present FGA-NAS, an efficient method for resource-constrained architecture search. First, to reduce the computational cost and improve search flexibility, we propose a novel condensed search space that merges multiple parallel-placed candidates into a single one. Second, to enable the gradient-based optimization for neural architecture search (NAS) under multiple combinatorial constraints, we decompose the constrained NAS into a few simple sub-problems without introducing any heuristics by using the ADMM algorithm [1]. Then, the constrained NAS can be resolved by alternately solving the simple sub-problems. Experimental results on ImageNet show that our method can discover efficient and accurate neural network architectures that achieve the state-of-the-art by only using 0.2 GPU days."
+    }
+  },
+  "15": {
+    "zh": {
+      "title": "面向单次神经架构搜索的逐层监督学习",
+      "problem": "共享权重超网存在子网排序失真，且稠密网络的端到端训练效率不足。",
+      "method": "通过相邻上层目标传播的梯度训练各层，降低表征偏移并改善子网排序和训练效率。",
+      "abstract": "神经架构搜索旨在自动发现高效且有效的网络，单次搜索因效率高、性能有竞争力而备受关注。其关键问题之一是评估候选架构能力，通常以预训练超网作为评估器。但庞大的共享权重空间会导致估计能力与真实能力的排序相关性失真，且稠密超网的端到端反向传播训练低效。本文引入逐层监督学习，将共享权重空间按层模块化。我们发现，使用局部目标分别学习各层的贪心方法会损害超网性能与排序相关性，因此改用相邻上层目标传播的梯度学习每一层。这一简单方法减少了表征偏移并改善排序相关性，相较强基线还减少了 47.4% 内存占用并加快超网训练收敛。在 ImageNet 上采用监督和自监督目标的大量实验验证了该方法的有效性。"
+    },
+    "en": {
+      "title": "Layer-Wisely Supervised Learning for One-Shot Neural Architecture Search",
+      "problem": "Weight-sharing supernets suffer from inaccurate candidate rankings and inefficient end-to-end training.",
+      "method": "Layer-wise supervision uses gradients from adjacent upper-layer objectives to reduce representation shift and improve ranking and efficiency.",
+      "abstract": "Neural architecture search aims to automatically discover both efficient and effective neural architectures. Recently, one-shot neural architecture search (one-shot NAS) has drawn great attention due to its high efficiency and competitive performance. One of the most important problems in one-shot NAS is to evaluate the capabilities of architecture candidates. In particular, a pre-trained super-net is served as an evaluator. Due to the large weight-sharing space, current one-shot methods suffer from the ranking disorder issue, that is, the ranking correlation between estimated capabilities and true capabilities of candidates is incorrect. Moreover, the super-net in search is dense thus it is inefficient to train with end-to-end back-propagation. In this paper, we propose to modularize the large weight-sharing space of one-shot NAS into layers by introducing layer-wisely supervised learning. But we discover that greedy layer-wise learning that learns each layer separately with a local objective hurts super-net performance as well as ranking correlation. Instead, we learn each layer by using the gradients propagated from the objective associated with the adjacent upper layer. The simple proposal reduces the representation shift and improves the ranking correlation. In addition, it reduces 47.4% memory footprint and gets a faster convergence of super-net training compared with the strong baseline. Extensive experiments on ImageNet with both supervised and self-supervised objectives demonstrate the effectiveness of our proposal."
+    }
+  },
+  "16": {
+    "zh": {
+      "title": "基于提示工程的大语言模型掼蛋决策",
+      "problem": "大语言模型在规则密集、信息不完全且通信有限的掼蛋任务中的决策能力仍有不足。",
+      "method": "通过纠错提示和两阶段决策流程构建掼蛋智能体并比较不同基础模型。",
+      "abstract": "大语言模型近年来快速发展，已用于多种下游任务，但其长上下文理解、指令遵循和推理能力仍受到关注。本文在信息不完全、规则密集、通信极少的掼蛋游戏中研究其表现。我们提出基于提示工程、包含两阶段决策过程的大模型智能体框架。结果表明，采用纠错提示和两阶段决策后，大模型能够根据上下文线索调整行为。我们对 GPT-4o、DeepSeek-R1-30B 和 DeepSeek-V3 三个基础模型进行实验；尽管 DeepSeek 模型优于 GPT-4o，但均未达到人类水平，表明进一步提升可能需要微调。"
+    },
+    "en": {
+      "title": "Playing GuanDan with Large Language Models based on Prompt Engineering",
+      "problem": "LLMs struggle with decision-making in the rule-intensive, partially observed game of Guandan.",
+      "method": "An LLM agent combines error-correction prompts with a two-stage decision process.",
+      "abstract": "Large language models (LLMs) have undergone considerable development in recent years, enabling their applications across a broad spectrum of downstream tasks. However, there are concerns about their abilities in long-context comprehension, instruction following, and inference. In this paper, we investigate their performance in Guandan, an incomplete, ruleintensive game with minimal communication. We propose a framework for an LLM agent based on prompt engineering, incorporating a two-stage decision process. Our results indicate that, with the employment of error-correction prompts and the two-stage decision process, LLMs can adapt their behavior based on contextual cues. We conduct experiments on three base models: GPT-4o, DeepSeek-R1-30B, and DeepSeek-V3. Though the DeepSeek models perform better than GPT-4o, none of these models reach human-level performance, indicating that finetuning may be required for further improvements."
+    }
+  },
+  "17": {
+    "zh": {
+      "title": "利用 Transformer 融合网络大数据与小数据的多通道时空方法",
+      "problem": "覆盖广但粗糙的大数据与精确但稀疏的小数据难以在统一时空框架中融合。",
+      "method": "MCST-DF 利用多通道特征和残差时空 Transformer 捕获多尺度依赖，实现路网流量估计。",
+      "abstract": "异构时空数据融合是地理空间数据科学的重要挑战，尤其是在将大规模被动采集的大数据与精确但稀疏的小数据结合时。本文提出多通道时空数据融合（MCST-DF）框架，利用基于 Transformer 的深度学习融合这些数据源，以准确估计网络流量。我们引入残差时空 Transformer 网络（RSTTNet），通过分层注意力机制与多尺度嵌入结构，捕获时空上的局部和全局依赖。利用伦敦路网的真实移动感知与线圈检测器数据评估，预测准确率超过 89%，并优于多种深度学习基准模型。该研究为多样化地理空间数据源的时空融合提供可泛化方案，可直接用于智慧出行、城市基础设施监测及具有空间感知能力的人工智能系统。"
+    },
+    "en": {
+      "title": "Multi-Channel Spatio-Temporal Data Fusion of ‘Big’ and ‘Small’ Network Data Using Transformer Networks",
+      "problem": "Broad but coarse big data and precise but sparse small data are difficult to fuse across space and time.",
+      "method": "MCST-DF combines multi-channel features with a residual spatiotemporal Transformer to estimate road-network flows.",
+      "abstract": "The integration of heterogeneous spatio-temporal datasets presents a critical challenge in geospatial data science, particularly when combining large-scale, passively collected “big” data with precise but sparse “small” data. In this study, we propose a novel framework—Multi-Channel Spatio-Temporal Data Fusion (MCST-DF)—that leverages transformer-based deep learning to fuse these data sources for accurate network flow estimation. Our approach introduces a Residual Spatio-Temporal Transformer Network (RSTTNet), equipped with a layered attention mechanism and multi-scale embedding architecture to capture both local and global dependencies across space and time. We evaluate the framework using real-world mobile sensing and loop detector data from the London road network, demonstrating over 89% prediction accuracy and outperforming several benchmark deep learning models. This work provides a generalisable solution for spatio-temporal fusion of diverse geospatial data sources and has direct relevance to smart mobility, urban infrastructure monitoring, and the development of spatially informed AI systems."
+    }
+  },
+  "18": {
+    "zh": {
+      "title": "通过多样性探索求解稀疏奖励程序生成强化学习任务",
+      "problem": "程序生成环境中状态很少重复，单纯依赖状态新颖性的探索方法效率有限。",
+      "method": "结合跨回合策略多样性与回合内状态多样性，引导智能体探索不同策略和状态。",
+      "abstract": "强化学习的关键挑战之一，是引导智能体高效探索稀疏奖励环境。先进方法通过状态新颖性等信息引入额外内在奖励，但在每回合生成不同环境的程序生成任务中，智能体很少重复访问相同状态，因此这些方法往往失效。近期专为此类任务设计的方法仍只考虑状态相关信息，探索效率依然有限。本文提出一种探索方法，联合利用跨回合策略信息和回合内状态信息。在策略层面，首先以基于模仿器的非平衡策略多样性衡量当前与历史策略的差异，再鼓励最大化该差异；在状态层面，鼓励最大化回合内状态多样性，访问尽可能多的不同状态。在 MiniGrid、MiniWorld 和稀疏奖励版 Procgen 三个具有挑战性的基准上，该方法相较先进方法显著提高了样本效率。"
+    },
+    "en": {
+      "title": "Exploration via Embracing Diversity in Reinforcement Learning for Sparse-Reward Procedurally-Generated Tasks",
+      "problem": "State novelty alone is ineffective when procedurally generated environments rarely repeat states.",
+      "method": "The method jointly encourages cross-episode policy diversity and within-episode state diversity.",
+      "abstract": "A key challenge in reinforcement learning is how to guide agents to efﬁciently explore sparse reward environments. In order to overcome this challenge, the state-of-the-art methods introduce additional intrinsic rewards based on state-related information, such as the novelty of states. Unfortunately, these methods frequently fail in procedurally-generated tasks, where a different environment is generated in each episode so that the agent is not likely to visit the same state more than once. Recently, some exploration methods designed speciﬁcally for procedurally-generated tasks have been proposed. However, they still only consider state-related information, which leads to relatively inefﬁcient exploration. In this work, we propose a novel exploration method, which utilizes cross-episode policyrelated information and intraepisode state-related information to jointly encourage exploration in procedurally-generated tasks. In term of policy-related information, we ﬁrst use an imitator-based unbalanced policy diversity to measure the difference between the agent’s current policy and the agent’s previous policies, and then encourage the agent to maximize this difference. In term of state-related information, we encourage the agent to maximize the state diversity within an episode, thereby visiting as many different states as possible in an episode. We show that our method signiﬁcantly improves sample efﬁciency over stateof-the-art methods on three challenging benchmarks, including MiniGrid, MiniWorld, and the sparse-reward version of Procgen."
+    }
+  },
+  "19": {
+    "zh": {
+      "title": "面向可泛化投资组合优化的分布式强化学习",
+      "problem": "历史数据拟合良好的投资策略在市场状态变化后容易出现样本外泛化不足。",
+      "method": "DRPO 在评论家和演员两端引入分布鲁棒更新，以提升市场分布变化下的投资组合表现。",
+      "abstract": "在历史市场数据上拟合良好的投资组合策略，在未来市场状态与过去不同时往往表现不佳。经典投资组合方法和强化学习方法都隐含未来市场类似过去的假设，导致在市场状态变化时样本外泛化不足。因此，我们提出分布鲁棒投资组合优化（DRPO），这是一种面向样本外泛化的分布式强化学习方法，在评论家和演员两端引入分布鲁棒更新，并对训练稳定性及样本外表现给出理论保证。A 股交易基准实验表明，DRPO 优于具有代表性的强化学习和经典投资组合基线。"
+    },
+    "en": {
+      "title": "Distributional RL for Generalizable Portfolio Optimization",
+      "problem": "Portfolio strategies trained on historical data generalize poorly when market regimes change.",
+      "method": "DRPO applies distributionally robust updates to both the critic and actor to improve out-of-sample portfolio performance.",
+      "abstract": "Portfolio strategies that fit historical market data well often disappoint when tested on a future period whose market regime differs from the past. Both classical portfolio methods and reinforcement learning methods implicitly assume the future market resembles the past, leading to poor out-of-sample (OOS) generalization in regime-shifted financial markets. We therefore propose Distributionally Robust Portfolio Optimization (DRPO), a distributional reinforcement learning method that targets OOS generalization by introducing distributionally robust updates on both the critic and the actor, with theoretical guarantees on training stability and OOS performance. Experiments on the A-share trading benchmark show that DRPO outperforms representative reinforcement learning and classical portfolio baselines."
+    }
+  },
+  "20": {
+    "zh": {
+      "title": "RACA：面向临时协作的关系感知多智能体深度强化学习信用分配",
+      "problem": "现有价值分解难以适应测试时队友组合及数量的变化。",
+      "method": "RACA 结合图关系编码器与注意力观测抽象，以固定参数量适应不同队友数量并进行信用分配。",
+      "abstract": "近年来，多智能体强化学习面临信用分配等挑战。价值函数分解是在集中训练、分散执行范式下处理信用分配的有前景方案，但现有方法难以处理临时协作，即在测试时适应新的队友配置。具体而言，这些方法未显式利用智能体间关系，也无法适应不同大小的输入。为此，我们提出关系感知信用分配（RACA），实现临时协作场景中的零样本泛化。RACA 使用基于图的关系编码器刻画智能体间拓扑结构，并采用基于注意力的观测抽象机制，以固定参数量泛化到任意数量队友。实验表明，该方法在星际争霸 II 微操基准及临时协作场景中优于基线。"
+    },
+    "en": {
+      "title": "RACA: Relation-Aware Credit Assignment for Ad-Hoc Cooperation in Multi-Agent Deep Reinforcement Learning",
+      "problem": "Existing value factorization methods struggle with changes in teammate composition and population size.",
+      "method": "RACA combines graph-based relation encoding with attention-based observation abstraction to generalize across teammate configurations.",
+      "abstract": "In recent years, reinforcement learning has faced several challenges in the multi-agent domain, such as the credit assignment issue. Value function factorization emerges as a promising way to handle the credit assignment issue under the centralized training with decentralized execution (CTDE) paradigm. However, existing value function factorization methods cannot deal with ad-hoc cooperation, that is, adapting to new conﬁgurations of teammates at test time. Speciﬁcally, these methods do not explicitly utilize the relationship between agents and cannot adapt to different sizes of inputs. To address these limitations, we propose a novel method, called Relation-Aware Credit Assignment (RACA), which achieves zero-shot generalization in ad-hoc cooperation scenarios. RACA takes advantage of a graph-based relation encoder to encode the topological structure between agents. Furthermore, RACA utilizes an attention-based observation abstraction mechanism that can generalize to an arbitrary number of teammates with a ﬁxed number of parameters. Experiments demonstrate that our method outperforms baseline methods on the StarCraftII micromanagement benchmark and ad-hoc cooperation scenarios."
+    }
+  },
+  "21": {
+    "zh": {
+      "title": "以 Transformer 嵌套结构构建深度强化学习骨干网络",
+      "problem": "混合卷积、循环和注意力模块的强化学习网络需要繁琐调优，缺少易用的统一骨干。",
+      "method": "TIT 用内层 Transformer 处理单次观测、外层 Transformer 建模观测历史，提取时空决策表征。",
+      "abstract": "更好的深度网络和更好的强化学习算法对深度强化学习都很重要，本工作关注前者。以往方法采用卷积网络、长短期记忆网络和注意力等模块，近期方法又将 Transformer 与这些模块结合，但混合模块网络需要繁琐优化技巧，实际使用不便。本文提出为深度强化学习设计纯 Transformer 网络，旨在为在线和离线设置提供开箱即用的骨干。具体提出 Transformer 嵌套 Transformer（TIT）：内层处理单次观测，外层处理观测历史，二者结合以提取有助于决策的时空表征。实验表明，TIT 在不同设置下均能持续取得令人满意的表现。"
+    },
+    "en": {
+      "title": "Transformer in Transformer as Backbone for Deep Reinforcement Learning",
+      "problem": "Deep RL networks built from mixed modules require cumbersome tuning and lack a convenient common backbone.",
+      "method": "TIT uses an inner Transformer for individual observations and an outer Transformer for observation histories.",
+      "abstract": "Designing better deep networks and better reinforcement learning (RL) algorithms are both important for deep RL. This work focuses on the former. Previous methods build the network with several modules like CNN, LSTM and Attention. Recent methods combine the Transformer with these modules for better performance. However, it requires tedious optimization skills to train a network composed of mixed modules, making these methods inconvenient to use in practice. In this paper, we propose to design pure Transformer-based networks for deep RL, aiming at providing offthe-shelf backbones for both the online and ofﬂine settings. Speciﬁcally, the Transformer in Transformer (TIT) backbone is proposed, which cascades two Transformers in a very natural way: the inner one is used to process a single observation, while the outer one is responsible for processing the observation history. Combining both is expected to extract spatial-temporal representations for good decision-making. Experiments show that TIT can achieve satisfactory performance in different settings consistently."
+    }
+  },
+  "22": {
+    "zh": {
+      "title": "面向网络化社会系统的隐私保护全去中心化多智能体强化学习",
+      "problem": "多智能体需要在保护本地隐私且没有中心协调节点的条件下实现协作。",
+      "method": "通过隐私保护的全去中心化通信机制支持多智能体强化学习协作。",
+      "abstract": ""
+    },
+    "en": {
+      "title": "Privacy-preserved Fully Decentralized Multi-agent Reinforcement Learning for Networked Social Systems",
+      "problem": "Agents must cooperate without exposing local information or relying on a central coordinator.",
+      "method": "A privacy-preserving, fully decentralized communication mechanism supports cooperative multi-agent reinforcement learning.",
+      "abstract": ""
+    }
+  },
+  "23": {
+    "zh": {
+      "title": "面向协作式多智能体强化学习的随机信用分配",
+      "problem": "合作多智能体学习需要将团队回报合理分配到个体。",
+      "method": "通过信用分配方法及相应装置支持协作策略学习。",
+      "abstract": ""
+    },
+    "en": {
+      "title": "Learning Stochastic Credit Assignment for Cooperative Multi-Agent Reinforcement Learning",
+      "problem": "Cooperative learning requires assigning shared team rewards appropriately to individual agents.",
+      "method": "A credit-assignment method and its associated apparatus support cooperative policy learning.",
+      "abstract": ""
+    }
+  },
+  "24": {
+    "zh": {
+      "title": "面向多智能体强化学习的集成信用分配",
+      "problem": "单一信用估计容易引入误差并造成多智能体训练不稳定。",
+      "method": "集成多个信用估计以降低方差并提高信用分配的稳定性。",
+      "abstract": ""
+    },
+    "en": {
+      "title": "Learning Ensemble Credit Assignment for Multi-Agent Reinforcement Learning",
+      "problem": "Single credit estimates can introduce errors and destabilize multi-agent learning.",
+      "method": "An ensemble of credit estimates reduces variance and improves assignment stability.",
+      "abstract": ""
+    }
+  }
+}

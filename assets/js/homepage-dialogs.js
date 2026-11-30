@@ -179,3 +179,57 @@
     }, true);
   }
 })();
+
+(function () {
+ const triggers=document.querySelectorAll('[data-paper-intro]');
+ if(!triggers.length || !window.HTMLDialogElement)return;
+ const zh=document.documentElement.lang.startsWith('zh');
+ const dialog=document.createElement('dialog');dialog.className='homepage-dialog paper-intro-dialog';
+ dialog.innerHTML='<div class="homepage-dialog-header"><h2 id="paper-intro-heading"></h2><button type="button">'+(zh?'关闭':'Close')+'</button></div><div class="paper-intro-body"></div>';
+ dialog.setAttribute('aria-labelledby','paper-intro-heading');document.body.append(dialog);
+ dialog.querySelector('button').onclick=()=>dialog.close();
+ dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();}});
+ let data;
+ triggers.forEach(trigger=>trigger.addEventListener('click',async()=>{
+ dialog.querySelector('h2').textContent=trigger.textContent;
+ const body=dialog.querySelector('.paper-intro-body');body.textContent=zh?'加载中…':'Loading…';dialog.showModal();
+ try{
+ data=data||await fetch('/assets/js/paper-introductions.json').then(r=>{if(!r.ok)throw Error();return r.json();});
+ const item=data[trigger.dataset.paperIntro][zh?'zh':'en'];body.replaceChildren();
+ dialog.querySelector('h2').textContent=item.title;
+ const brief=document.createElement('dl');brief.className='paper-intro-brief';
+ const row=(label,text)=>{const term=document.createElement('dt');term.textContent=label;const detail=document.createElement('dd');detail.textContent=text;brief.append(term,detail);};
+ row(zh?'解决的问题':'Problem',item.problem);row(zh?'方法':'Method',item.method);body.append(brief);
+ if(item.abstract){const heading=document.createElement('h3');heading.textContent=zh?'摘要（中文翻译）':'Abstract';const paragraph=document.createElement('p');paragraph.textContent=item.abstract;body.append(heading,paragraph);}
+ const links=trigger.closest('li').querySelector('.publication-resources');if(links){const copy=links.cloneNode(true);copy.classList.add('intro-resource-links');body.append(copy);}
+ }catch(e){body.textContent=zh?'暂时无法加载，请稍后重试。':'Unable to load. Please try again.';}
+ }));
+})();
+
+(function () {
+  const links=Array.from(document.querySelectorAll('.masthead .visible-links a[href*="#"]'));
+  const sections=links.map(link=>{
+    const url=new URL(link.href,location.href);
+    return {link,element:url.origin===location.origin&&url.pathname===location.pathname ? document.getElementById(decodeURIComponent(url.hash.slice(1))) : null};
+  }).filter(item=>item.element);
+  if(!sections.length)return;
+  let queued=false;
+  function update(){
+    queued=false;
+    const header=document.querySelector('.masthead');
+    const limit=(header?header.getBoundingClientRect().bottom:0)+24;
+    let current=null;
+    sections.forEach(item=>{if(item.element.getBoundingClientRect().top<=limit)current=item;});
+    sections.forEach(item=>{
+      const active=item===current;
+      item.link.classList.toggle('is-current-section',active);
+      if(active)item.link.setAttribute('aria-current','location');
+      else item.link.removeAttribute('aria-current');
+    });
+  }
+  function schedule(){if(!queued){queued=true;requestAnimationFrame(update);}}
+  window.addEventListener('scroll',schedule,{passive:true});
+  window.addEventListener('resize',schedule);
+  window.addEventListener('load',schedule);
+  update();
+})();

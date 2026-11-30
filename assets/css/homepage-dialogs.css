@@ -174,3 +174,72 @@ body { padding-bottom:0; }
 .page__content .service-row .service-label {
   font-size:.84rem; line-height:1.45;
 }
+
+.page__content .paper-intro-trigger { display:inline; padding:0; border:0; background:none; color:#263747; font:inherit; font-weight:600; text-align:left; cursor:pointer; }
+.page__content .paper-intro-trigger:hover { color:#365e79; text-decoration:underline; text-underline-offset:3px; }
+.paper-intro-trigger:focus-visible { outline:2px solid #397cb6; outline-offset:3px; }
+.paper-intro-dialog .homepage-dialog-header h2 { font-size:1rem; line-height:1.4; }
+.paper-intro-body { padding:18px 22px; font-size:.84rem; line-height:1.65; overflow-wrap:anywhere; }
+.paper-intro-body h3 { margin:0 0 8px; font-size:.88rem; }
+.paper-intro-body div+h3 { margin-top:20px; }
+.intro-resource-links { display:flex; flex-wrap:wrap; gap:10px; margin-top:20px; }
+.intro-resource-links a { font-size:.78rem; }
+
+.paper-intro-brief { margin:0 0 20px; }
+.paper-intro-brief dt { font-weight:600; color:#365168; margin-top:12px; }
+.paper-intro-brief dt:first-child { margin-top:0; }
+.paper-intro-brief dd { margin:3px 0 0; }
+.paper-intro-body p { margin:0; font-size:inherit; line-height:inherit; }
+
+/* Highlight the complete publication entry without shifting the layout. */
+.page__content .publication-list li {
+  border-radius:6px;
+  outline:1px solid transparent;
+  outline-offset:3px;
+  transition:background-color .18s ease, outline-color .18s ease, box-shadow .18s ease;
+}
+@media (hover:hover) {
+  .page__content .publication-list li:hover {
+    background:#f1f6fa;
+    outline-color:#dbe6ee;
+    box-shadow:inset 3px 0 #88a9c1;
+  }
+  .page__content .publication-list li:hover .paper-intro-trigger { color:#245678; }
+}
+.page__content .publication-list li:focus-within {
+  background:#f1f6fa;
+  outline-color:#dbe6ee;
+  box-shadow:inset 3px 0 #88a9c1;
+}
+@media (prefers-reduced-motion:reduce) {
+  .page__content .publication-list li { transition:none; }
+}
+
+/* Consistent feedback for text links and keyboard navigation. */
+.page__content a:not(.publication-resource):not(.research-figure) {
+  text-decoration-thickness:1px; text-underline-offset:3px;
+  transition:color .16s ease;
+}
+.page__content a:not(.publication-resource):not(.research-figure):hover { color:#245678; text-decoration:underline; }
+.page__content a:focus-visible,
+.sidebar a:focus-visible,
+.masthead a:focus-visible,
+.page__content button:focus-visible,
+.homepage-dialog button:focus-visible,
+.homepage-dialog a:focus-visible {
+  outline:2px solid #789bb5; outline-offset:3px; border-radius:3px;
+}
+.masthead .visible-links a { text-decoration:none; }
+.masthead .visible-links a.is-current-section { color:#245678; text-decoration:underline; text-decoration-thickness:2px; text-underline-offset:7px; }
+/* The heading and close control remain visible while the abstract scrolls. */
+.paper-intro-dialog .homepage-dialog-header { position:sticky; top:0; z-index:1; background:#fff; align-items:flex-start; padding:16px 20px; }
+.paper-intro-dialog .homepage-dialog-header button { flex-shrink:0; }
+.paper-intro-dialog .paper-intro-brief { display:grid; grid-template-columns:max-content minmax(0,1fr); column-gap:14px; row-gap:9px; padding-bottom:18px; margin-bottom:18px; border-bottom:1px solid #e4ebf0; }
+.paper-intro-dialog .paper-intro-brief dt,
+.paper-intro-dialog .paper-intro-brief dd { margin:0; }
+.paper-intro-body h3 { color:#465b6b; font-weight:600; }
+@media(max-width:600px) {
+ .paper-intro-dialog .homepage-dialog-header { padding:12px 14px; gap:10px; }
+ .paper-intro-body { padding:14px; }
+ .paper-intro-dialog .paper-intro-brief { column-gap:10px; }
+}
