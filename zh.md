@@ -3,6 +3,7 @@ permalink: /zh/
 lang: zh-CN
 title: "陈皓的个人主页"
 hide_title: true
+mathjax: false
 excerpt: "陈皓的教育经历、研究成果与学术服务"
 author_profile: true
 ---
@@ -13,7 +14,7 @@ author_profile: true
 
 <span id="research"></span>
 
-<a class="research-figure" href="/images/research-overview-zh.png" aria-label="放大研究概览"><img src="/images/research-overview-zh.png" alt="研究概览：多智能体协作、大模型推理与金融智能决策，以及代表论文和发表会议。" /></a>
+<a class="research-figure" href="/images/research-overview-zh.webp" aria-label="放大研究概览"><img width="2172" height="724" fetchpriority="high" decoding="async" src="/images/research-overview-zh-preview.webp" alt="研究概览：多智能体协作、大模型推理与金融智能决策，以及代表论文和发表会议。" /></a>
 
 <div class="research-paper-index">
 <div class="research-link-group"><strong>多智能体协作</strong><div class="research-links"><a href="#paper-raca">RACA</a><a href="#paper-hcl">HCL</a><a href="#paper-dlca">DLCA</a><a href="#paper-pd-marl">PD-MARL</a><a href="#paper-cola">COLA</a><a href="#paper-pdit">PDiT</a><a href="#paper-eed">EED</a></div></div>
@@ -144,7 +145,7 @@ author_profile: true
 
 开源项目 {#maintained-projects}
 ======
-* [多智能体强化学习论文](https://github.com/TimeBreaker/Multi-Agent-Reinforcement-Learning-papers)  [![GitHub stars](https://img.shields.io/github/stars/TimeBreaker/Multi-Agent-Reinforcement-Learning-papers)](https://github.com/TimeBreaker/Multi-Agent-Reinforcement-Learning-papers)  [![GitHub forks](https://img.shields.io/github/forks/TimeBreaker/Multi-Agent-Reinforcement-Learning-papers)](https://github.com/TimeBreaker/Multi-Agent-Reinforcement-Learning-papers/forks)
-* [多智能体强化学习论文与代码](https://github.com/TimeBreaker/MARL-papers-with-code)  [![GitHub stars](https://img.shields.io/github/stars/TimeBreaker/MARL-papers-with-code)](https://github.com/TimeBreaker/MARL-papers-with-code)  [![GitHub forks](https://img.shields.io/github/forks/TimeBreaker/MARL-papers-with-code)](https://github.com/TimeBreaker/MARL-papers-with-code/forks)
-* [多智能体强化学习资源合集](https://github.com/TimeBreaker/MARL-resources-collection)  [![GitHub stars](https://img.shields.io/github/stars/TimeBreaker/MARL-resources-collection)](https://github.com/TimeBreaker/MARL-resources-collection)  [![GitHub forks](https://img.shields.io/github/forks/TimeBreaker/MARL-resources-collection)](https://github.com/TimeBreaker/MARL-resources-collection/forks)
-* [对抗强化学习论文](https://github.com/TimeBreaker/Adversarial-Reinforcement-Learning-Papers)  [![GitHub stars](https://img.shields.io/github/stars/TimeBreaker/Adversarial-Reinforcement-Learning-Papers)](https://github.com/TimeBreaker/Adversarial-Reinforcement-Learning-Papers)  [![GitHub forks](https://img.shields.io/github/forks/TimeBreaker/Adversarial-Reinforcement-Learning-Papers)](https://github.com/TimeBreaker/Adversarial-Reinforcement-Learning-Papers/forks)
+* [多智能体强化学习论文](https://github.com/TimeBreaker/Multi-Agent-Reinforcement-Learning-papers)  [<img src="https://img.shields.io/github/stars/TimeBreaker/Multi-Agent-Reinforcement-Learning-papers" alt="GitHub stars" loading="lazy" decoding="async" height="17">](https://github.com/TimeBreaker/Multi-Agent-Reinforcement-Learning-papers)  [<img src="https://img.shields.io/github/forks/TimeBreaker/Multi-Agent-Reinforcement-Learning-papers" alt="GitHub forks" loading="lazy" decoding="async" height="17">](https://github.com/TimeBreaker/Multi-Agent-Reinforcement-Learning-papers/forks)
+* [多智能体强化学习论文与代码](https://github.com/TimeBreaker/MARL-papers-with-code)  [<img src="https://img.shields.io/github/stars/TimeBreaker/MARL-papers-with-code" alt="GitHub stars" loading="lazy" decoding="async" height="17">](https://github.com/TimeBreaker/MARL-papers-with-code)  [<img src="https://img.shields.io/github/forks/TimeBreaker/MARL-papers-with-code" alt="GitHub forks" loading="lazy" decoding="async" height="17">](https://github.com/TimeBreaker/MARL-papers-with-code/forks)
+* [多智能体强化学习资源合集](https://github.com/TimeBreaker/MARL-resources-collection)  [<img src="https://img.shields.io/github/stars/TimeBreaker/MARL-resources-collection" alt="GitHub stars" loading="lazy" decoding="async" height="17">](https://github.com/TimeBreaker/MARL-resources-collection)  [<img src="https://img.shields.io/github/forks/TimeBreaker/MARL-resources-collection" alt="GitHub forks" loading="lazy" decoding="async" height="17">](https://github.com/TimeBreaker/MARL-resources-collection/forks)
+* [对抗强化学习论文](https://github.com/TimeBreaker/Adversarial-Reinforcement-Learning-Papers)  [<img src="https://img.shields.io/github/stars/TimeBreaker/Adversarial-Reinforcement-Learning-Papers" alt="GitHub stars" loading="lazy" decoding="async" height="17">](https://github.com/TimeBreaker/Adversarial-Reinforcement-Learning-Papers)  [<img src="https://img.shields.io/github/forks/TimeBreaker/Adversarial-Reinforcement-Learning-Papers" alt="GitHub forks" loading="lazy" decoding="async" height="17">](https://github.com/TimeBreaker/Adversarial-Reinforcement-Learning-Papers/forks)

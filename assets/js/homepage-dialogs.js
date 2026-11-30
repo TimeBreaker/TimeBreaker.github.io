@@ -164,6 +164,8 @@
     imageDialog.setAttribute('aria-labelledby', 'research-dialog-title');
     imageDialog.innerHTML = '<div class="homepage-dialog-header"><h2 id="research-dialog-title">Research overview</h2><button type="button" class="dialog-close" aria-label="Close research overview">Close</button></div>';
     const img = figure.querySelector('img').cloneNode(true);
+    img.removeAttribute('src');
+    img.removeAttribute('fetchpriority');
     localize(imageDialog);
     imageDialog.appendChild(img);
     document.body.appendChild(imageDialog);
@@ -175,6 +177,7 @@
       // Capture before the theme's image-preview handler to avoid two overlays.
       e.stopImmediatePropagation();
       previousFocus = figure;
+      if (!img.getAttribute('src')) img.src = figure.href;
       if (!imageDialog.open) imageDialog.showModal();
     }, true);
   }

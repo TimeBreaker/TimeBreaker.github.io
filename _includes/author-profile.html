@@ -10,7 +10,7 @@
     {% if author.avatar contains "://" %}
       <img src="{{ author.avatar }}" alt="{% if page.lang == "zh-CN" %}陈皓{% else %}{{ author.name }}{% endif %}">
     {% else %}
-      <img src="{{ author.avatar | prepend: "/images/" | prepend: base_path }}" class="author__avatar" alt="{% if page.lang == "zh-CN" %}陈皓{% else %}{{ author.name }}{% endif %}">
+      <img src="{{ author.avatar | replace: "profile.png", "profile.webp" | prepend: "/images/" | prepend: base_path }}" class="author__avatar" width="360" height="306" decoding="async" alt="{% if page.lang == "zh-CN" %}陈皓{% else %}{{ author.name }}{% endif %}">
     {% endif %}
   </div>
 
