@@ -4,6 +4,7 @@ lang: zh-CN
 title: "陈皓的个人主页"
 hide_title: true
 mathjax: false
+lightweight_homepage: true
 excerpt: "陈皓的教育经历、研究成果与学术服务"
 author_profile: true
 ---

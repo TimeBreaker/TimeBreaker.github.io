@@ -4,6 +4,7 @@ lang: en
 title: "About Me"
 hide_title: true
 mathjax: false
+lightweight_homepage: true
 excerpt: "About me"
 author_profile: true
 ---

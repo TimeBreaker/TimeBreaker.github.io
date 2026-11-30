@@ -210,7 +210,7 @@
 })();
 
 (function () {
-  const links=Array.from(document.querySelectorAll('.masthead .visible-links a[href*="#"]'));
+  const links=Array.from(document.querySelectorAll('.masthead nav a[href*="#"]'));
   const sections=links.map(link=>{
     const url=new URL(link.href,location.href);
     return {link,element:url.origin===location.origin&&url.pathname===location.pathname ? document.getElementById(decodeURIComponent(url.hash.slice(1))) : null};

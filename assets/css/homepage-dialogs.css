@@ -243,3 +243,8 @@ body { padding-bottom:0; }
  .paper-intro-body { padding:14px; }
  .paper-intro-dialog .paper-intro-brief { column-gap:10px; }
 }
+
+/* Render the first screen immediately instead of waiting for the theme intro. */
+#main, .masthead { animation:none; }
+.sidebar.sticky { position:sticky; top:65px; }
+@media(max-width:1199px) { .sidebar.sticky { position:relative; top:auto; } }

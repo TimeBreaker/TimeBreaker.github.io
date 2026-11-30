@@ -1,4 +1,8 @@
+{% if page.lightweight_homepage %}
+<script src="{{ base_path }}/assets/js/homepage-navigation.js" defer></script>
+{% else %}
 <script src="{{ base_path }}/assets/js/main.min.js" defer></script>
+{% endif %}
 
 {% include analytics.html %}
 {% include /comments-providers/scripts.html %}
