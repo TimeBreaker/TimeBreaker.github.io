@@ -236,3 +236,29 @@
   window.addEventListener('load',schedule);
   update();
 })();
+
+/* Use saved counts immediately; refresh quietly when repositories enter view. */
+(function(){
+ const cards=Array.from(document.querySelectorAll('[data-repository]'));
+ const ttl=6*60*60*1000;
+ function valid(value){return value&&Number.isInteger(value.stars)&&value.stars>=0&&Number.isInteger(value.forks)&&value.forks>=0;}
+ cards.forEach(card=>{
+  const repository=card.dataset.repository,key='homepage-repository:'+repository;
+  const render=value=>{['stars','forks'].forEach(kind=>{card.querySelector('[data-project-count="'+kind+'"]').textContent=String(value[kind]);});};
+  let saved;try{saved=JSON.parse(localStorage.getItem(key));}catch(_){}
+  if(valid(saved))render(saved);
+  if(valid(saved)&&Number.isFinite(saved.time)&&Date.now()-saved.time>=0&&Date.now()-saved.time<ttl)return;
+  async function refresh(){
+   const controller=new AbortController();const timeout=setTimeout(()=>controller.abort(),4500);
+   try{
+    const response=await fetch('https://api.github.com/repos/TimeBreaker/'+encodeURIComponent(repository),{signal:controller.signal,credentials:'omit'});
+    if(!response.ok)return;
+    const info=await response.json();const value={stars:info.stargazers_count,forks:info.forks_count,time:Date.now()};
+    if(!valid(value))return;
+    render(value);try{localStorage.setItem(key,JSON.stringify(value));}catch(_){}
+   }catch(_){}finally{clearTimeout(timeout);}
+  }
+  if('IntersectionObserver' in window){const observer=new IntersectionObserver(entries=>{if(entries.some(entry=>entry.isIntersecting)){observer.disconnect();refresh();}},{rootMargin:'150px'});observer.observe(card);}
+  else window.addEventListener('load',refresh,{once:true});
+ });
+})();
