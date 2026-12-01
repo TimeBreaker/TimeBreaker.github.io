@@ -117,8 +117,8 @@ author_profile: true
 ======
 <ul class="awards-list">
 <li><span class="award-years">2026</span><span class="award-description"><a href="https://2026.ijcai.org/ppi-reviewer-benefits-tier-definitions/">IJCAI-ECAI 2026 PPI 金级审稿人</a></span></li>
-<li><span class="award-years">2024</span><span class="award-description"><strong><a href="https://emse.ucas.ac.cn/index.php/zh/tzgge/399-2023-2025">中国科学院大学三好学生标兵</a></strong></span></li>
-<li><span class="award-years">2023</span><span class="award-description"><strong><a href="https://yjsgl.ucas.ac.cn/index.php/zh-cn/tzgg/332-2023">中国科学院朱李月华优秀博士生奖学金</a></strong></span></li>
+<li><span class="award-years">2024</span><span class="award-description"><a href="https://emse.ucas.ac.cn/index.php/zh/tzgge/399-2023-2025">中国科学院大学三好学生标兵</a></span></li>
+<li><span class="award-years">2023</span><span class="award-description"><a href="https://yjsgl.ucas.ac.cn/index.php/zh-cn/tzgg/332-2023">中国科学院朱李月华优秀博士生奖学金</a></span></li>
 <li><span class="award-years">2023</span><span class="award-description">国家留学基金委奖学金（CSC）</span></li>
 <li><span class="award-years">2022、2023、2024</span><span class="award-description">中国科学院大学三好学生</span></li>
 <li><span class="award-years">2019–2025</span><span class="award-description">中国科学院大学学业奖学金</span></li>
