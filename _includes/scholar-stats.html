@@ -1,9 +1,13 @@
 {% assign scholar = site.data.scholar %}
 {% if page.lang == "zh-CN" %}{% assign scholar_zh = true %}{% else %}{% assign scholar_zh = false %}{% endif %}
 {% capture scholar_note %}{% if scholar.updated_at %}{% if scholar_zh %}谷歌学术 · 更新于{% else %}Google Scholar · Updated{% endif %} {{ scholar.updated_at }}{% else %}{% if scholar_zh %}默认值：此前提供的引用量下限，待首次成功同步；不是实时数据。{% else %}Previously reported citation lower bound; awaiting the first successful sync. Not live data.{% endif %}{% endif %}{% endcapture %}
+<div class="scholar-stat-group">
 <a class="scholar-stats" href="{{ scholar.profile_url | escape }}" title="{{ scholar_note | strip | escape }}" aria-label="{% if scholar_zh %}谷歌学术统计{% else %}Google Scholar statistics{% endif %}: {{ scholar.citations }}{{ scholar.citation_suffix }}; {{ scholar_note | strip | escape }}">
   <span class="scholar-metric"><span class="scholar-label">{% if scholar_zh %}引用次数{% else %}Citations{% endif %}</span> <strong>{{ scholar.citations }}{{ scholar.citation_suffix }}</strong></span>
-  {% if scholar.h_index != nil %}<span class="scholar-separator" aria-hidden="true">·</span><span class="scholar-metric"><span class="scholar-label">{% if scholar_zh %}h 指数{% else %}h-index{% endif %}</span> <strong>{{ scholar.h_index }}</strong></span>{% endif %}
-  {% if scholar.i10_index != nil %}<span class="scholar-separator" aria-hidden="true">·</span><span class="scholar-metric"><span class="scholar-label">{% if scholar_zh %}i10 指数{% else %}i10-index{% endif %}</span> <strong>{{ scholar.i10_index }}</strong></span>{% endif %}
+
   <span class="scholar-arrow" aria-hidden="true">↗</span>
 </a>
+{% capture index_note %}{% if scholar.updated_at %}{{ scholar_note | strip }}{% else %}{% if scholar_zh %}由本人提供的默认值 · 确认于{% else %}Owner-provided default · Confirmed{% endif %} {{ scholar.indices_confirmed_on }}{% endif %}{% endcapture %}
+<a class="scholar-stats scholar-h-index" href="{{ scholar.profile_url | escape }}" title="{{ index_note | strip | escape }}"><span class="scholar-label">{% if scholar_zh %}h 指数{% else %}h-index{% endif %}</span> <strong>{{ scholar.h_index | default: "—" }}</strong></a>
+<a class="scholar-stats scholar-h-index" href="{{ scholar.profile_url | escape }}" title="{{ index_note | strip | escape }}"><span class="scholar-label">{% if scholar_zh %}i10 指数{% else %}i10-index{% endif %}</span> <strong>{{ scholar.i10_index | default: "—" }}</strong></a>
+</div>

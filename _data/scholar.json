@@ -2,9 +2,10 @@
   "profile_url": "https://scholar.google.com/citations?hl=en&user=y8zHIo4AAAAJ",
   "citations": 270,
   "citation_suffix": "+",
-  "h_index": null,
-  "i10_index": null,
+  "h_index": 6,
+  "i10_index": 6,
   "updated_at": null,
   "status": "historical_lower_bound",
-  "source_note": "User-provided historical figure: more than 270 citations; live values not yet retrieved."
+  "source_note": "User-provided historical citation lower bound: 270+; h-index 6 and i10-index 6 confirmed by the owner on 2026-12-01; not automatically fetched.",
+  "indices_confirmed_on": "2026-12-01"
 }

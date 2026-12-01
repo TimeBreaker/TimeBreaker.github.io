@@ -241,10 +241,27 @@
 (function(){
  const cards=Array.from(document.querySelectorAll('[data-repository]'));
  const ttl=6*60*60*1000;
+ function compactTotal(value){
+  if(value>=1000)return String(Math.floor(value/100)/10)+'k+';
+  if(value>=100)return String(Math.floor(value/100)*100)+'+';
+  if(value>=10)return String(Math.floor(value/10)*10)+'+';
+  return String(value);
+ }
+ function updateTotals(){
+  ['stars','forks'].forEach(kind=>{
+   const total=cards.reduce((sum,card)=>sum+Number(card.querySelector('[data-project-count="'+kind+'"]').textContent),0);
+   document.querySelectorAll('[data-project-total="'+kind+'"]').forEach(el=>{
+    el.textContent=compactTotal(total);
+    const link=el.closest('a');
+    if(link)link.title=(document.documentElement.lang.startsWith('zh')?'四个维护仓库合计：':'Total across four maintained repositories: ')+total+' '+(kind==='stars'?'Stars':'Forks');
+   });
+  });
+ }
+ updateTotals();
  function valid(value){return value&&Number.isInteger(value.stars)&&value.stars>=0&&Number.isInteger(value.forks)&&value.forks>=0;}
  cards.forEach(card=>{
   const repository=card.dataset.repository,key='homepage-repository:'+repository;
-  const render=value=>{['stars','forks'].forEach(kind=>{card.querySelector('[data-project-count="'+kind+'"]').textContent=String(value[kind]);});};
+  const render=value=>{['stars','forks'].forEach(kind=>{card.querySelector('[data-project-count="'+kind+'"]').textContent=String(value[kind]);});updateTotals();};
   let saved;try{saved=JSON.parse(localStorage.getItem(key));}catch(_){}
   if(valid(saved))render(saved);
   if(valid(saved)&&Number.isFinite(saved.time)&&Date.now()-saved.time>=0&&Date.now()-saved.time<ttl)return;
