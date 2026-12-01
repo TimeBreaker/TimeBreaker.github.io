@@ -293,3 +293,37 @@ body { padding-bottom:0; }
 .masthead .hidden-links a:hover { color:var(--home-accent-hover); }
 .page__content #maintained-projects + .project-grid > .project-card { border-color:var(--home-border); }
 @media(max-width:600px) { .research-paper-index { gap:5px; } }
+
+/* Static Scholar figures share the publication heading row; no client fetch. */
+.publications-heading { display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:3px 16px; margin-top:.8em; margin-bottom:.25em; }
+.page__content .publications-heading h1 { margin:0; flex:none; }
+.page__content .publications-heading a.scholar-stats { display:inline-flex; align-items:baseline; flex-wrap:wrap; gap:5px; color:var(--home-accent); text-decoration:none; font-size:.72rem; font-weight:400; line-height:1.5; }
+.scholar-metric { white-space:nowrap; font-variant-numeric:tabular-nums; }
+.scholar-label { color:#77848e; }
+.scholar-stats strong { color:var(--home-accent); font-weight:600; }
+.scholar-separator { color:#a1adb5; margin:0 3px; }
+.scholar-arrow { color:#8b9aa6; margin-left:2px; }
+.page__content .publications-heading a.scholar-stats:hover { text-decoration:none; }
+.scholar-stats:hover .scholar-label,.scholar-stats:hover strong { color:var(--home-accent-hover); }
+@media(max-width:600px) { .publications-heading { align-items:flex-start; } .page__content .publications-heading a.scholar-stats { font-size:.68rem; } }
+@media(max-width:380px) { .page__content .publications-heading a.scholar-stats { flex-basis:100%; } }
+
+/* Keep citation figures beside the title, with a clear but compact emphasis. */
+.publications-heading { justify-content:flex-start; align-items:center; gap:7px 18px; }
+.page__content .publications-heading a.scholar-stats {
+ padding:5px 10px; border:1px solid #cfdee8; border-radius:6px;
+ background:#eef5fa; color:var(--home-accent); font-size:.78rem;
+ line-height:1.35; gap:6px; transition:background-color .16s ease,border-color .16s ease;
+}
+.scholar-stats .scholar-label { color:#536f83; font-weight:500; }
+.scholar-stats strong { font-size:.9rem; color:#244d68; font-weight:700; }
+.scholar-stats .scholar-arrow { color:#6b879a; }
+.page__content .publications-heading a.scholar-stats:hover { background:#e3eef6; border-color:#a9c0d2; }
+@media(max-width:600px) {
+ .publications-heading { gap:6px 12px; }
+ .page__content .publications-heading a.scholar-stats { padding:4px 8px; font-size:.72rem; }
+ .scholar-stats strong { font-size:.82rem; }
+}
+@media(max-width:380px) {
+ .page__content .publications-heading a.scholar-stats { flex-basis:auto; }
+}

@@ -31,8 +31,10 @@ author_profile: true
 * <span class="timeline-date">2015.9 - 2019.6</span><span class="timeline-description" markdown="span">学士, [中国科学院大学](https://www.ucas.ac.cn/) · 导师： [Prof. Yidong Gu](https://casad.cas.cn/ysxx2022/ysmd/jskx/200906/t20090624_1808361.html)</span>
 
 
-研究成果 {#publications}
-======
+<div class="publications-heading">
+<h1 id="publications">研究成果</h1>
+{% include scholar-stats.html %}
+</div>
 
 <div class="publication-list" markdown="1">
 
