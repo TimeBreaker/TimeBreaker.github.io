@@ -1,3 +1,40 @@
+async function homepageCopyText(value) {
+  try {
+    if (!navigator.clipboard) throw new Error('Clipboard unavailable');
+    await navigator.clipboard.writeText(value);
+  } catch (_) {
+    const focused = document.activeElement;
+    const field = document.createElement('textarea');
+    field.value = value; field.setAttribute('readonly', '');
+    field.style.cssText = 'position:fixed;opacity:0;pointer-events:none';
+    (document.querySelector('dialog[open]') || document.body).append(field);
+    field.select();
+    const copied = document.execCommand('copy'); field.remove();
+    if (focused) focused.focus();
+    if (!copied) throw new Error('Copy failed');
+  }
+}
+
+(function () {
+  const zh = document.documentElement.lang.startsWith('zh');
+  document.querySelectorAll('.author__urls a[href^="mailto:"]').forEach(link => {
+    link.closest('li').classList.add('email-contact-row');
+    const button = document.createElement('button'); button.type = 'button';
+    button.className = 'email-copy-button'; button.textContent = zh ? '复制' : 'Copy';
+    button.setAttribute('aria-label', zh ? '复制邮箱地址' : 'Copy email address');
+    const feedback = document.createElement('span'); feedback.className = 'copy-feedback';
+    feedback.setAttribute('role', 'status'); link.after(button, feedback);
+    let timer;
+    button.addEventListener('click', async () => {
+      clearTimeout(timer);
+      try { await homepageCopyText(decodeURIComponent(link.getAttribute('href').slice(7).split('?')[0]));
+        button.textContent = zh ? '已复制' : 'Copied'; feedback.textContent = zh ? '邮箱已复制' : 'Email copied';
+      } catch (_) { feedback.textContent = zh ? '复制失败，请使用邮件链接' : 'Copy failed. Please use the email link.'; }
+      timer = setTimeout(() => { button.textContent = zh ? '复制' : 'Copy'; feedback.textContent = ''; }, 2200);
+    });
+  });
+})();
+
 
 (function () {
   'use strict';
@@ -191,11 +228,28 @@
  dialog.innerHTML='<div class="homepage-dialog-header"><h2 id="paper-intro-heading"></h2><button type="button">'+(zh?'关闭':'Close')+'</button></div><div class="paper-intro-body"></div>';
  dialog.setAttribute('aria-labelledby','paper-intro-heading');document.body.append(dialog);
  dialog.querySelector('button').onclick=()=>dialog.close();
+ const share=document.createElement('button');share.type='button';share.className='paper-share-button';
+ share.textContent=zh?'复制链接':'Copy link';
+ dialog.querySelector('.homepage-dialog-header').insertBefore(share,dialog.querySelector('button'));
+ const feedback=document.createElement('p');feedback.className='paper-share-status';feedback.setAttribute('role','status');
+ dialog.querySelector('.homepage-dialog-header').after(feedback);
+ let activeTrigger, shareTimer;
+ const key=trigger=>{const anchor=trigger.closest('li').querySelector('span[id]');return anchor?anchor.id:trigger.textContent.trim().toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/-$/,'');};
+ share.onclick=async()=>{
+   if(!activeTrigger)return;
+   const url=new URL(zh ? '/zh/' : '/', 'https://timebreaker.github.io');url.searchParams.set('paper',key(activeTrigger));url.hash=key(activeTrigger);
+   clearTimeout(shareTimer);
+   try{await homepageCopyText(url.href);share.textContent=zh?'已复制':'Copied';feedback.textContent=zh?'链接已复制，打开可直接查看本篇介绍。':'Link copied. Opens this introduction directly.';}
+   catch(_){feedback.textContent=zh?'复制失败，请复制下方链接：':'Copy failed. Copy this link:';const a=document.createElement('a');a.href=url.href;a.textContent=url.href;feedback.append(' ',a);}
+   shareTimer=setTimeout(()=>{share.textContent=zh?'复制链接':'Copy link';},2200);
+ };
+ dialog.addEventListener('close',()=>{if(activeTrigger)activeTrigger.focus();});
  dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();}});
  let data;
  triggers.forEach(trigger=>trigger.addEventListener('click',async()=>{
+ activeTrigger=trigger;clearTimeout(shareTimer);share.textContent=zh?'复制链接':'Copy link';feedback.textContent='';
  dialog.querySelector('h2').textContent=trigger.textContent;
- const body=dialog.querySelector('.paper-intro-body');body.textContent=zh?'加载中…':'Loading…';dialog.showModal();
+ const body=dialog.querySelector('.paper-intro-body');body.textContent=zh?'加载中…':'Loading…';if(!dialog.open)dialog.showModal();
  try{
  data=data||await fetch('/assets/js/paper-introductions.json').then(r=>{if(!r.ok)throw Error();return r.json();});
  const item=data[trigger.dataset.paperIntro][zh?'zh':'en'];body.replaceChildren();
@@ -207,6 +261,9 @@
  const links=trigger.closest('li').querySelector('.publication-resources');if(links){const copy=links.cloneNode(true);copy.classList.add('intro-resource-links');body.append(copy);}
  }catch(e){body.textContent=zh?'暂时无法加载，请稍后重试。':'Unable to load. Please try again.';}
  }));
+ triggers.forEach(trigger=>{const entry=trigger.closest('li');if(!entry.querySelector('span[id]'))entry.id=key(trigger);});
+ const requested=new URLSearchParams(location.search).get('paper');
+ if(requested){const target=Array.from(triggers).find(trigger=>key(trigger)===requested);if(target){target.closest('li').scrollIntoView({block:'center'});target.click();}}
 })();
 
 (function () {
