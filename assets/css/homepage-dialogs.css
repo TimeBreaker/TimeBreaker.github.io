@@ -381,3 +381,16 @@ body { padding-bottom:0; }
 .sidebar .author__urls a > i { color:#657d8e; transition:color .15s ease; }
 .sidebar .author__urls a:hover > i,
 .sidebar .author__urls a:focus-visible > i { color:var(--home-accent-hover); }
+
+/* Keep reading controls in view while the abstract scrolls independently. */
+.paper-intro-dialog { overflow:hidden; flex-direction:column; }
+.paper-intro-dialog[open] { display:flex; }
+.paper-intro-dialog .homepage-dialog-header,
+.paper-intro-dialog .paper-share-status { flex-shrink:0; }
+.paper-intro-dialog .paper-intro-body { min-height:0; overflow-y:auto; overscroll-behavior:contain; }
+.paper-intro-navigation { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-shrink:0; padding:10px 20px; border-top:1px solid var(--home-border); background:#f8fafc; }
+.paper-intro-navigation button { font-size:.75rem; padding:5px 10px; }
+.paper-intro-navigation button:disabled { opacity:.4; cursor:default; }
+.paper-intro-navigation button:not(:disabled):hover { background:#e8f0f6; border-color:var(--home-accent-border); }
+.paper-intro-counter { color:#78838c; font-size:.7rem; white-space:nowrap; font-variant-numeric:tabular-nums; }
+@media(max-width:600px) { .paper-intro-navigation { padding:9px 14px; gap:8px; } }

@@ -261,22 +261,44 @@ async function homepageCopyText(value) {
    if(sharedTarget){const target=sharedTarget;sharedTarget=null;target.closest('li').scrollIntoView({block:'center'});highlightSharedPaper(target);}
  });
  dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();}});
- let data;
- triggers.forEach(trigger=>trigger.addEventListener('click',async()=>{
+ const footer=document.createElement('nav');footer.className='paper-intro-navigation';
+ footer.setAttribute('aria-label',zh?'切换研究成果':'Browse research');
+ const previous=document.createElement('button'),next=document.createElement('button'),counter=document.createElement('span');
+ previous.type=next.type='button';previous.textContent=zh?'← 上一篇':'← Previous';next.textContent=zh?'下一篇 →':'Next →';
+ counter.className='paper-intro-counter';counter.setAttribute('aria-live','polite');
+ footer.append(previous,counter,next);dialog.append(footer);
+ const groups=[Array.from(triggers).filter(t=>Number(t.dataset.paperIntro)<22),Array.from(triggers).filter(t=>Number(t.dataset.paperIntro)>=22)];
+ let currentGroup=[],currentIndex=-1,renderVersion=0,dataPromise;
+ function updateNavigation(trigger){
+   currentGroup=groups.find(group=>group.includes(trigger));currentIndex=currentGroup.indexOf(trigger);
+   previous.disabled=currentIndex===0;next.disabled=currentIndex===currentGroup.length-1;
+   previous.title=previous.disabled?'':currentGroup[currentIndex-1].textContent;
+   next.title=next.disabled?'':currentGroup[currentIndex+1].textContent;
+   counter.textContent=(currentIndex+1)+' / '+currentGroup.length;
+ }
+ previous.addEventListener('click',()=>{if(currentIndex>0)openIntro(currentGroup[currentIndex-1]);});
+ next.addEventListener('click',()=>{if(currentIndex+1<currentGroup.length)openIntro(currentGroup[currentIndex+1]);});
+ dialog.addEventListener('close',()=>{renderVersion++;});
+ async function openIntro(trigger){
+ const version=++renderVersion;updateNavigation(trigger);
+ if(sharedTarget)sharedTarget=trigger;
  activeTrigger=trigger;clearTimeout(shareTimer);share.textContent=zh?'复制链接':'Copy link';feedback.textContent='';
  dialog.querySelector('h2').textContent=trigger.textContent;
- const body=dialog.querySelector('.paper-intro-body');body.textContent=zh?'加载中…':'Loading…';if(!dialog.open)dialog.showModal();
+ const body=dialog.querySelector('.paper-intro-body');body.textContent=zh?'加载中…':'Loading…';if(!dialog.open)dialog.showModal();body.scrollTop=0;
  try{
- data=data||await fetch('/assets/js/paper-introductions.json').then(r=>{if(!r.ok)throw Error();return r.json();});
- const item=data[trigger.dataset.paperIntro][zh?'zh':'en'];body.replaceChildren();
+ if(!dataPromise)dataPromise=fetch('/assets/js/paper-introductions.json').then(r=>{if(!r.ok)throw Error();return r.json();}).catch(error=>{dataPromise=null;throw error;});
+ const data=await dataPromise;
+ if(version!==renderVersion || !dialog.open)return;
+ const item=data[trigger.dataset.paperIntro][zh?'zh':'en'];body.replaceChildren();body.scrollTop=0;
  dialog.querySelector('h2').textContent=item.title;
  const brief=document.createElement('dl');brief.className='paper-intro-brief';
  const row=(label,text)=>{const term=document.createElement('dt');term.textContent=label;const detail=document.createElement('dd');detail.textContent=text;brief.append(term,detail);};
  row(zh?'解决的问题':'Problem',item.problem);row(zh?'方法':'Method',item.method);body.append(brief);
  if(item.abstract){const heading=document.createElement('h3');heading.textContent=zh?'摘要（中文翻译）':'Abstract';const paragraph=document.createElement('p');paragraph.textContent=item.abstract;body.append(heading,paragraph);}
  const links=trigger.closest('li').querySelector('.publication-resources');if(links){const copy=links.cloneNode(true);copy.classList.add('intro-resource-links');body.append(copy);}
- }catch(e){body.textContent=zh?'暂时无法加载，请稍后重试。':'Unable to load. Please try again.';}
- }));
+ }catch(e){if(version===renderVersion && dialog.open)body.textContent=zh?'暂时无法加载，请稍后重试。':'Unable to load. Please try again.';}
+ }
+ triggers.forEach(trigger=>trigger.addEventListener('click',()=>openIntro(trigger)));
  triggers.forEach(trigger=>{const entry=trigger.closest('li');if(!entry.querySelector('span[id]'))entry.id=key(trigger);});
  const requested=new URLSearchParams(location.search).get('paper');
  if(requested){const target=Array.from(triggers).find(trigger=>key(trigger)===requested);if(target){sharedTarget=target;target.closest('li').scrollIntoView({block:'center'});target.click();}}
