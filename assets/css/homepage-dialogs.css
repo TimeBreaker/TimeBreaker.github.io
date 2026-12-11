@@ -368,3 +368,16 @@ body { padding-bottom:0; }
 }
 
 .clipboard-copy-field { position:fixed; opacity:0; pointer-events:none; }
+
+/* Keep academic affiliations readable without a row of persistent underlines. */
+.page__content #education + ul a,
+.page__content #experience + ul a { text-decoration:none; }
+.page__content #education + ul a:hover,
+.page__content #education + ul a:focus-visible,
+.page__content #experience + ul a:hover,
+.page__content #experience + ul a:focus-visible { text-decoration:underline; }
+
+/* One quiet icon color across professional profiles; retain each platform glyph. */
+.sidebar .author__urls a > i { color:#657d8e; transition:color .15s ease; }
+.sidebar .author__urls a:hover > i,
+.sidebar .author__urls a:focus-visible > i { color:var(--home-accent-hover); }
