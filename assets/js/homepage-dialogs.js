@@ -158,31 +158,39 @@ async function homepageCopyText(value) {
   let request;
   document.querySelectorAll('.publication-list a[href$=".bib"]').forEach(link => {
     link.setAttribute('aria-haspopup', 'dialog');
-    link.addEventListener('click', async e => {
-      if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
-      e.preventDefault();
+  });
+  // Delegate so resource links cloned into paper introductions use the same dialog.
+  document.addEventListener('click', e => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    const link = e.target.closest && e.target.closest('a[href$=".bib"]');
+    if (!link || !link.closest('.publication-list, .paper-intro-dialog')) return;
+    e.preventDefault();
+    openCitation(link);
+  });
+  async function openCitation(link) {
       previousFocus = link;
       if (request) request.abort();
-      request = new AbortController();
+      const controller = new AbortController();
+      request = controller;
       pre.textContent = text('Loading citation…');
       status.textContent = '';
       copy.disabled = true;
       copy.textContent = text('Copy');
-      modal.showModal();
+      if (!modal.open) modal.showModal();
       try {
-        const response = await fetch(link.href, { signal: request.signal });
+        const response = await fetch(link.href, { signal: controller.signal });
         if (!response.ok) throw new Error('Citation unavailable');
         const citation = await response.text();
+        if (controller.signal.aborted || request !== controller) return;
         if (!/^\s*@\w+\s*[({]/.test(citation)) throw new Error('Invalid citation');
         pre.textContent = citation.trim();
         copy.disabled = false;
       } catch (error) {
-        if (error.name === 'AbortError') return;
+        if (error.name === 'AbortError' || controller.signal.aborted || request !== controller) return;
         pre.textContent = '';
         status.textContent = text('Could not load this citation. Please try again.');
       }
-    });
-  });
+  }
   modal.addEventListener('close', () => { if (request) request.abort(); });
   copy.addEventListener('click', async () => {
     try {
