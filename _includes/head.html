@@ -1,6 +1,7 @@
 {% include base_path %}
 
 <meta charset="utf-8">
+{% include homepage-security.html %}
 
 {% include seo.html %}
 
@@ -10,9 +11,13 @@
 <meta name="MobileOptimized" content="320">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+{% if page.lightweight_homepage %}
+<script src="{{ base_path }}/assets/js/homepage-init.js"></script>
+{% else %}
 <script>
   document.documentElement.className = document.documentElement.className.replace(/\bno-js\b/g, '') + ' js ';
 </script>
+{% endif %}
 
 <!-- For all browsers -->
 <link rel="stylesheet" href="{{ base_path }}/assets/css/main.css">

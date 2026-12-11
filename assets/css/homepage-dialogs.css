@@ -354,3 +354,17 @@ body { padding-bottom:0; }
 .sidebar .author__urls li.email-contact-row { display:flex; align-items:center; gap:5px; flex-wrap:nowrap; }
 .sidebar .author__urls .email-contact-row > a { flex:0 0 auto; }
 .sidebar .author__urls .email-contact-row > button.email-copy-button { flex:0 0 auto; margin:0; padding:0 4px; font-size:.58rem; line-height:1.45; white-space:nowrap; }
+
+/* A shared paper remains easy to find after its introduction is closed. */
+.page__content .publication-list li.is-shared-paper {
+ animation:shared-paper-highlight 3.5s ease-out;
+}
+@keyframes shared-paper-highlight {
+ 0%,85% { background-color:#e5f1fb; outline-color:#abc7dd; box-shadow:inset 3px 0 #789bb5; }
+ 100% { background-color:transparent; outline-color:transparent; box-shadow:inset 2px 0 transparent; }
+}
+@media(prefers-reduced-motion:reduce) {
+ .page__content .publication-list li.is-shared-paper { animation:none; background-color:#e5f1fb; outline-color:#abc7dd; box-shadow:inset 3px 0 #789bb5; }
+}
+
+.clipboard-copy-field { position:fixed; opacity:0; pointer-events:none; }

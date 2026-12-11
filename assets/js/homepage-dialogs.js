@@ -6,7 +6,7 @@ async function homepageCopyText(value) {
     const focused = document.activeElement;
     const field = document.createElement('textarea');
     field.value = value; field.setAttribute('readonly', '');
-    field.style.cssText = 'position:fixed;opacity:0;pointer-events:none';
+    field.className = 'clipboard-copy-field';
     (document.querySelector('dialog[open]') || document.body).append(field);
     field.select();
     const copied = document.execCommand('copy'); field.remove();
@@ -16,6 +16,11 @@ async function homepageCopyText(value) {
 }
 
 (function () {
+  // New windows must not retain control of the originating homepage.
+  document.querySelectorAll('a[target="_blank"]').forEach(link => {
+    const rel = new Set((link.getAttribute('rel') || '').split(/\s+/).filter(Boolean));
+    rel.add('noopener'); link.setAttribute('rel', Array.from(rel).join(' '));
+  });
   const zh = document.documentElement.lang.startsWith('zh');
   document.querySelectorAll('.author__urls a[href^="mailto:"]').forEach(link => {
     link.closest('li').classList.add('email-contact-row');
@@ -243,7 +248,18 @@ async function homepageCopyText(value) {
    catch(_){feedback.textContent=zh?'复制失败，请复制下方链接：':'Copy failed. Copy this link:';const a=document.createElement('a');a.href=url.href;a.textContent=url.href;feedback.append(' ',a);}
    shareTimer=setTimeout(()=>{share.textContent=zh?'复制链接':'Copy link';},2200);
  };
- dialog.addEventListener('close',()=>{if(activeTrigger)activeTrigger.focus();});
+ let sharedTarget=null;
+ function highlightSharedPaper(trigger){
+   const entry=trigger.closest('li');
+   entry.classList.remove('is-shared-paper');
+   void entry.offsetWidth;
+   entry.classList.add('is-shared-paper');
+   setTimeout(()=>entry.classList.remove('is-shared-paper'),3600);
+ }
+ dialog.addEventListener('close',()=>{
+   if(activeTrigger)activeTrigger.focus();
+   if(sharedTarget){const target=sharedTarget;sharedTarget=null;target.closest('li').scrollIntoView({block:'center'});highlightSharedPaper(target);}
+ });
  dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();}});
  let data;
  triggers.forEach(trigger=>trigger.addEventListener('click',async()=>{
@@ -263,7 +279,7 @@ async function homepageCopyText(value) {
  }));
  triggers.forEach(trigger=>{const entry=trigger.closest('li');if(!entry.querySelector('span[id]'))entry.id=key(trigger);});
  const requested=new URLSearchParams(location.search).get('paper');
- if(requested){const target=Array.from(triggers).find(trigger=>key(trigger)===requested);if(target){target.closest('li').scrollIntoView({block:'center'});target.click();}}
+ if(requested){const target=Array.from(triggers).find(trigger=>key(trigger)===requested);if(target){sharedTarget=target;target.closest('li').scrollIntoView({block:'center'});target.click();}}
 })();
 
 (function () {
