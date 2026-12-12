@@ -256,6 +256,16 @@ async function homepageCopyText(value) {
    catch(_){feedback.textContent=zh?'复制失败，请复制下方链接：':'Copy failed. Copy this link:';const a=document.createElement('a');a.href=url.href;a.textContent=url.href;feedback.append(' ',a);}
    shareTimer=setTimeout(()=>{share.textContent=zh?'复制链接':'Copy link';},2200);
  };
+ const historyKey='homepagePaper';
+ let closeFromHistory=false;
+ function relativeURL(url){return url.pathname+url.search+url.hash;}
+ function syncPaperURL(trigger,newEntry){
+   const url=new URL(location.href),before=relativeURL(url);
+   url.searchParams.set('paper',key(trigger));url.hash=key(trigger);
+   const state=history.state&&typeof history.state==='object'?{...history.state}:{};
+   if(newEntry){state[historyKey]={returnUrl:before};history.pushState(state,'',relativeURL(url));}
+   else history.replaceState(state,'',relativeURL(url));
+ }
  let sharedTarget=null;
  function highlightSharedPaper(trigger){
    const entry=trigger.closest('li');
@@ -265,14 +275,27 @@ async function homepageCopyText(value) {
    setTimeout(()=>entry.classList.remove('is-shared-paper'),3600);
  }
  dialog.addEventListener('close',()=>{
+   const restoring=closeFromHistory;closeFromHistory=false;
+   // A close event queued before a rapid reopen must not reset the new dialog.
+   if(dialog.open)return;
    if(activeTrigger)activeTrigger.focus();
    if(sharedTarget){const target=sharedTarget;sharedTarget=null;target.closest('li').scrollIntoView({block:'center'});highlightSharedPaper(target);}
+   if(restoring)return;
+   const url=new URL(location.href);
+   if(!url.searchParams.has('paper'))return;
+   if(history.state&&history.state[historyKey])history.back();
+   else{
+     url.searchParams.delete('paper');if(activeTrigger)url.hash=key(activeTrigger);
+     history.replaceState(history.state,'',relativeURL(url));
+   }
  });
  dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();}});
  const footer=document.createElement('nav');footer.className='paper-intro-navigation';
  footer.setAttribute('aria-label',zh?'切换研究成果':'Browse research');
  const previous=document.createElement('button'),next=document.createElement('button'),counter=document.createElement('span');
  previous.type=next.type='button';previous.textContent=zh?'← 上一篇':'← Previous';next.textContent=zh?'下一篇 →':'Next →';
+ previous.setAttribute('aria-keyshortcuts','ArrowLeft');next.setAttribute('aria-keyshortcuts','ArrowRight');
+ counter.title=zh?'使用键盘 ← / → 切换':'Use the ← / → keys to browse';
  counter.className='paper-intro-counter';counter.setAttribute('aria-live','polite');
  footer.append(previous,counter,next);dialog.append(footer);
  const groups=[Array.from(triggers).filter(t=>Number(t.dataset.paperIntro)<22),Array.from(triggers).filter(t=>Number(t.dataset.paperIntro)>=22)];
@@ -286,8 +309,20 @@ async function homepageCopyText(value) {
  }
  previous.addEventListener('click',()=>{if(currentIndex>0)openIntro(currentGroup[currentIndex-1]);});
  next.addEventListener('click',()=>{if(currentIndex+1<currentGroup.length)openIntro(currentGroup[currentIndex+1]);});
- dialog.addEventListener('close',()=>{renderVersion++;});
- async function openIntro(trigger){
+ document.addEventListener('keydown',e=>{
+   if(!dialog.open || e.defaultPrevented || e.repeat || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey)return;
+   // The citation window sits above this dialog: do not turn pages behind it.
+   if(document.querySelector('dialog[open]:not(.paper-intro-dialog)'))return;
+   if(e.target.closest&&e.target.closest('input, textarea, select, [contenteditable]:not([contenteditable="false"])'))return;
+   const selection=window.getSelection();if(selection&&!selection.isCollapsed)return;
+   const step=e.key==='ArrowLeft'?-1:e.key==='ArrowRight'?1:0;
+   if(!step || currentIndex+step<0 || currentIndex+step>=currentGroup.length)return;
+   e.preventDefault();openIntro(currentGroup[currentIndex+step]);
+ });
+ dialog.addEventListener('close',()=>{if(!dialog.open)renderVersion++;});
+ async function openIntro(trigger,writeHistory=true){
+ const wasOpen=dialog.open;
+ if(writeHistory)syncPaperURL(trigger,!wasOpen);
  const version=++renderVersion;updateNavigation(trigger);
  if(sharedTarget)sharedTarget=trigger;
  activeTrigger=trigger;clearTimeout(shareTimer);share.textContent=zh?'复制链接':'Copy link';feedback.textContent='';
@@ -308,8 +343,18 @@ async function homepageCopyText(value) {
  }
  triggers.forEach(trigger=>trigger.addEventListener('click',()=>openIntro(trigger)));
  triggers.forEach(trigger=>{const entry=trigger.closest('li');if(!entry.querySelector('span[id]'))entry.id=key(trigger);});
- const requested=new URLSearchParams(location.search).get('paper');
- if(requested){const target=Array.from(triggers).find(trigger=>key(trigger)===requested);if(target){sharedTarget=target;target.closest('li').scrollIntoView({block:'center'});target.click();}}
+ function restorePaperFromURL(){
+   // History navigation invalidates any citation displayed above the old paper.
+   document.querySelectorAll('dialog[open]:not(.paper-intro-dialog)').forEach(layer=>layer.close());
+   const requested=new URLSearchParams(location.search).get('paper');
+   const target=Array.from(triggers).find(trigger=>key(trigger)===requested);
+   if(target){sharedTarget=target;target.closest('li').scrollIntoView({block:'center'});openIntro(target,false);}
+   else if(dialog.open){
+     closeFromHistory=true;dialog.close();
+   }
+ }
+ window.addEventListener('popstate',restorePaperFromURL);
+ restorePaperFromURL();
 })();
 
 (function () {
