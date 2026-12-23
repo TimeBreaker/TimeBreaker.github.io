@@ -42,6 +42,45 @@ async function homepageCopyText(value) {
 
 
 (function () {
+  const zh = document.documentElement.lang.startsWith('zh');
+  const labels = zh
+    ? {copy:'复制标题', copied:'已复制', failed:'复制失败，请重试'}
+    : {copy:'Copy title', copied:'Copied', failed:'Copy failed. Please try again.'};
+  const copyIcon = '<svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M12 4V3H3v9h1"/></svg>';
+  const checkIcon = '<svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="m4 10 4 4 8-8"/></svg>';
+  document.querySelectorAll('.publication-list .paper-intro-trigger').forEach(title => {
+    // The final three introduction entries describe patents, not papers.
+    if (Number(title.dataset.paperIntro) >= 22) return;
+    const button = document.createElement('button');
+    button.type = 'button'; button.className = 'paper-title-copy';
+    const status = document.createElement('span');
+    status.className = 'paper-title-copy-status'; status.setAttribute('role', 'status');
+    status.setAttribute('aria-live', 'polite'); status.setAttribute('aria-atomic', 'true');
+    function reset() {
+      button.innerHTML = copyIcon; button.title = labels.copy;
+      button.setAttribute('aria-label', labels.copy);
+      button.classList.remove('is-copied'); status.textContent = '';
+    }
+    reset(); title.after(button, status);
+    let timer;
+    button.addEventListener('click', async event => {
+      event.preventDefault(); event.stopPropagation(); clearTimeout(timer);
+      try {
+        await homepageCopyText(title.textContent.trim());
+        button.innerHTML = checkIcon; button.classList.add('is-copied');
+        button.title = labels.copied; button.setAttribute('aria-label', labels.copied);
+        status.textContent = labels.copied;
+      } catch (_) {
+        button.title = labels.failed; button.setAttribute('aria-label', labels.failed);
+        status.textContent = labels.failed;
+      }
+      timer = setTimeout(reset, 1500);
+    });
+  });
+})();
+
+
+(function () {
   'use strict';
   if (!window.HTMLDialogElement) return;
   // Stable block anchors let both languages return to the same reading position.
